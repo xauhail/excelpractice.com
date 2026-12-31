@@ -1,0 +1,107 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ShieldCheck, ChevronRight, CheckCircle2, Lock, ArrowRight, HelpCircle } from '@lucide/astro';
+---
+
+<Layout
+  title="Refund Policy: 30-Day Money-Back Guarantee | ExcelPractice"
+  description="Read our 100% risk-free 30-day money-back guarantee policy. Learn how to request refunds or cancel your Pro membership with Dodo Payments."
+  keywords="excelpractice refund policy, money back guarantee, cancel excelpractice subscription"
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-semibold text-slate-500 mb-6">
+      <a href="/" class="hover:text-emerald-800 transition">Home</a>
+      <ChevronRight class="w-3.5 h-3.5 text-slate-400" />
+      <span class="text-slate-900 font-bold">Refund Policy</span>
+    </nav>
+
+    <!-- Header -->
+    <header class="mb-10 pb-6 border-b border-slate-200">
+      <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 mb-3">
+        <ShieldCheck class="w-3.5 h-3.5 text-emerald-700" />
+        <span>100% Risk Free Guarantee</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+        Refund Policy
+      </h1>
+      <p class="text-xs text-slate-500 mt-2">
+        Effective Date: November 28, 2026 • Last Updated: November 28, 2026
+      </p>
+    </header>
+
+    <!-- 30-Day Guarantee Callout Card -->
+    <div class="mb-8 p-6 bg-emerald-50 border-2 border-emerald-200 rounded-3xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="space-y-2">
+        <div class="flex items-center space-x-2 text-emerald-900 font-bold text-base">
+          <CheckCircle2 class="w-5 h-5 text-emerald-700 shrink-0" />
+          <span>Our 30-Day No-Hassle Money-Back Guarantee</span>
+        </div>
+        <p class="text-xs text-emerald-800 leading-relaxed max-w-xl">
+          If for any reason you are not completely satisfied with your ExcelPractice Pro Pass within 30 days of your purchase, we will refund 100% of your money. No complicated hurdles or hidden clauses.
+        </p>
+      </div>
+      <a 
+        href="/contact" 
+        class="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition shadow-sm shrink-0 text-center"
+      >
+        Request a Refund
+      </a>
+    </div>
+
+    <!-- Policy Content Body -->
+    <div class="prose prose-slate max-w-none text-xs sm:text-sm text-slate-700 leading-relaxed space-y-6">
+      
+      <p>
+        At <strong>ExcelPractice</strong>, we stand behind the quality and efficacy of our interactive spreadsheet simulator, financial modeling tracks, and interview assessment tests. We want you to feel completely confident when investing in your career development.
+      </p>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">1. Eligibility for a Refund</h2>
+      <p>You are eligible for a full refund under the following conditions:</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Within 30 Days of Purchase:</strong> Your refund request must be submitted within 30 calendar days from the original transaction date of your Starter Monthly, Annual Pro, or Lifetime VIP plan.</li>
+        <li><strong>Applies to Initial Purchases:</strong> Our 30-day money-back guarantee applies to all first-time purchases and annual subscription renewals.</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">2. How to Request Your Refund</h2>
+      <p>Requesting a refund takes less than 60 seconds:</p>
+      <ol class="list-decimal pl-5 space-y-2">
+        <li>Send an email to <a href="mailto:billing@excelpractice.com" class="text-emerald-700 font-bold underline">billing@excelpractice.com</a> from the email address associated with your account.</li>
+        <li>Include your full name and transaction reference ID (found on your Dodo Payments email receipt).</li>
+        <li>(Optional) Let us know why the platform did not meet your expectations so we can improve our exercises for future learners.</li>
+      </ol>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">3. Processing Time with Dodo Payments</h2>
+      <p>
+        Once our billing support team approves your refund request, it is immediately processed through our payment partner, <strong>Dodo Payments</strong>.
+      </p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Credit & Debit Cards:</strong> Typically reflect on your bank or credit card statement within <strong>3 to 5 business days</strong> (depending on your financial institution).</li>
+        <li><strong>Digital Wallets (Apple Pay, Google Pay):</strong> Typically credited within <strong>24 to 48 hours</strong>.</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">4. Cancelling Recurring Subscriptions</h2>
+      <p>
+        If you wish to stop recurring renewals without requesting a refund, you can cancel your subscription at any time:
+      </p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li>Log in and navigate to your <strong>Student Dashboard</strong>.</li>
+        <li>Click <strong>Manage Subscription</strong> to turn off auto-renewal with one click.</li>
+        <li>You will retain full Pro access until the conclusion of your current paid billing period.</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">5. Billing Inquiries & Questions</h2>
+      <p>
+        For any questions regarding charges, invoices, or payment methods, please reach out directly:
+      </p>
+      <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-1 font-mono text-xs">
+        <div><strong>ExcelPractice Billing Department</strong></div>
+        <div>Email: <a href="mailto:billing@excelpractice.com" class="text-emerald-700 font-bold">billing@excelpractice.com</a></div>
+        <div>Processed securely by Dodo Payments Merchant of Record</div>
+      </div>
+
+    </div>
+
+  </div>
+</Layout>

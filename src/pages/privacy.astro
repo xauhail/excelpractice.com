@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ShieldCheck, ChevronRight, Lock } from '@lucide/astro';
+---
+
+<Layout
+  title="Privacy Policy: ExcelPractice"
+  description="Read the official ExcelPractice Privacy Policy. Learn how we collect, store, and protect your user data, payment information, and progress in compliance with GDPR and CCPA."
+  keywords="excelpractice privacy policy, student data privacy, dodo payments data security"
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-semibold text-slate-500 mb-6">
+      <a href="/" class="hover:text-emerald-800 transition">Home</a>
+      <ChevronRight class="w-3.5 h-3.5 text-slate-400" />
+      <span class="text-slate-900 font-bold">Privacy Policy</span>
+    </nav>
+
+    <!-- Header -->
+    <header class="mb-10 pb-6 border-b border-slate-200">
+      <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 mb-3">
+        <Lock class="w-3.5 h-3.5 text-emerald-700" />
+        <span>Legal & Data Security</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+        Privacy Policy
+      </h1>
+      <p class="text-xs text-slate-500 mt-2">
+        Effective Date: November 28, 2026 • Last Updated: November 28, 2026
+      </p>
+    </header>
+
+    <!-- Policy Content Body -->
+    <div class="prose prose-slate max-w-none text-xs sm:text-sm text-slate-700 leading-relaxed space-y-6">
+      
+      <p>
+        At <strong>ExcelPractice</strong> ("ExcelPractice", "we", "our", or "us"), operated by ExcelPractice Education Inc., we are committed to protecting the privacy, confidentiality, and security of our website visitors, registered students, and corporate learners. This Privacy Policy outlines our practices regarding the collection, use, and disclosure of your personal information when you access our interactive spreadsheet simulator, course materials, and web platform at <a href="https://excelpractice.com" class="text-emerald-700 underline font-semibold">excelpractice.com</a>.
+      </p>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">1. Information We Collect</h2>
+      <p>We collect information to provide, personalize, and improve your spreadsheet practice experience:</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Account Information:</strong> When you register for an account, we collect your full legal name (for certificate verification), email address, and account credentials.</li>
+        <li><strong>Learning Progress & Activity:</strong> We collect and store data on exercises completed, formula attempts, accuracy scores, keyboard shortcut timings, and earned XP.</li>
+        <li><strong>Payment Data:</strong> All financial transactions, subscriptions, and Pro upgrades are handled directly by our certified third-party payment partner, <strong>Dodo Payments</strong>. ExcelPractice never stores, processes, or has access to your full credit card numbers or banking passwords.</li>
+        <li><strong>Device and Technical Data:</strong> We automatically collect standard server log data including your IP address, browser type, operating system version, and session timestamps.</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">2. How We Use Your Information</h2>
+      <p>Your information is used strictly to deliver and maintain our educational services:</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li>To provide access to the interactive spreadsheet simulator and auto-grading engine.</li>
+        <li>To track your curriculum progress, maintain daily streaks, and display your position on our global learner leaderboard.</li>
+        <li>To issue, verify, and digitally authenticate your official LinkedIn Certificate of Completion.</li>
+        <li>To process membership payments, renewals, and refunds via Dodo Payments.</li>
+        <li>To respond to customer service inquiries and technical bug reports.</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">3. Cookies and Local Storage</h2>
+      <p>
+        ExcelPractice utilizes browser <code>localStorage</code> and lightweight session cookies to maintain your login session across page refreshes, remember your active spreadsheet cell positions, and persist solved exercise records offline. We do not use invasive third-party cross-site ad trackers.
+      </p>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">4. Payment Processing with Dodo Payments</h2>
+      <p>
+        Payments for our Pro plans are processed securely through <strong>Dodo Payments</strong>, a global merchant of record adhering to PCI-DSS Level 1 compliance standards. Dodo Payments handles your payment details in accordance with their privacy policy and applicable international data transfer laws.
+      </p>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">5. Data Retention and Deletion</h2>
+      <p>
+        We retain your account details and exercise history for as long as your account remains active. You may request the permanent deletion of your profile, exercise progress, and personal data at any time by contacting our privacy compliance officer at <a href="mailto:privacy@excelpractice.com" class="text-emerald-700 font-semibold underline">privacy@excelpractice.com</a>.
+      </p>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">6. Your Rights Under GDPR and CCPA</h2>
+      <p>Depending on your geographic location, you possess specific legal rights regarding your personal information:</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li>The right to access and receive a portable copy of your stored learning data.</li>
+        <li>The right to rectify inaccurate or incomplete profile records.</li>
+        <li>The right to erasure ("Right to be Forgotten").</li>
+        <li>The right to opt out of the sale or sharing of personal data (Note: ExcelPractice never sells your data).</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">7. Contact Our Privacy Team</h2>
+      <p>
+        If you have questions, feedback, or concerns regarding this Privacy Policy, please contact us at:
+      </p>
+      <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-1 font-mono text-xs">
+        <div><strong>ExcelPractice Education Inc.</strong></div>
+        <div>Attn: Privacy & Data Protection Officer</div>
+        <div>Email: <a href="mailto:privacy@excelpractice.com" class="text-emerald-700 font-bold">privacy@excelpractice.com</a></div>
+        <div>100 Montgomery St, Suite 1400, San Francisco, CA 94104</div>
+      </div>
+
+    </div>
+
+  </div>
+</Layout>

@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LeaderboardWidget from '../components/LeaderboardWidget.astro';
+import { Trophy, Flame, Sparkles, ArrowRight, ShieldCheck, Award } from '@lucide/astro';
+---
+
+<Layout
+  title="Excel Leaderboard: Top Daily, Weekly, and All-Time Rankings"
+  description="See who is ranking on ExcelPractice today, this week, this month, and all time. Compete with global financial analysts, track streaks, and climb the leaderboard."
+  keywords="excel leaderboard, excel rankings, top spreadsheet users, excel competitions, financial analyst leaderboard"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs text-slate-500 mb-6 font-medium">
+      <a href="/" class="hover:text-slate-900 transition">Home</a>
+      <span class="text-slate-300">/</span>
+      <span class="text-slate-800 font-semibold">Leaderboard</span>
+    </nav>
+
+    <!-- Page Header Hero -->
+    <header class="text-center max-w-3xl mx-auto mb-10">
+      <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider mb-3 border border-amber-200">
+        <Trophy class="w-3.5 h-3.5 text-amber-700" />
+        <span>Global Hall of Fame</span>
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+        Spreadsheet Mastery Leaderboard
+      </h1>
+      <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+        Compete with candidates and professionals from Goldman Sachs, Deloitte, Amazon, and McKinsey. Earn XP points by solving formulas accurately and keeping your daily streak alive.
+      </p>
+
+      <!-- Quick Metrics -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-600 font-semibold">
+        <span class="flex items-center space-x-1.5">
+          <Sparkles class="w-4 h-4 text-emerald-700" />
+          <span>25 XP per Solved Exercise</span>
+        </span>
+        <span class="text-slate-300">•</span>
+        <span class="flex items-center space-x-1.5">
+          <Flame class="w-4 h-4 text-amber-500" />
+          <span>Daily Streak Multipliers</span>
+        </span>
+        <span class="text-slate-300">•</span>
+        <span class="flex items-center space-x-1.5">
+          <Award class="w-4 h-4 text-purple-700" />
+          <span>Monthly LinkedIn Badges</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Interactive Leaderboard Component -->
+    <div class="mb-14">
+      <LeaderboardWidget />
+    </div>
+
+    <!-- How Scoring Works Section -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-lg mb-3">
+          1
+        </div>
+        <h3 class="font-bold text-slate-900 text-base">Solve Interactive Exercises</h3>
+        <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+          Every correctly evaluated formula in our live spreadsheet simulator awards 25 XP base points toward your daily, weekly, and monthly rank.
+        </p>
+      </article>
+
+      <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-lg mb-3">
+          2
+        </div>
+        <h3 class="font-bold text-slate-900 text-base">Maintain Your Daily Streak</h3>
+        <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+          Practice at least one lesson each day to build your streak multiplier. Long-running streaks boost your rank on the weekly and all-time podiums.
+        </p>
+      </article>
+
+      <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center font-bold text-lg mb-3">
+          3
+        </div>
+        <h3 class="font-bold text-slate-900 text-base">Tackle Pro Assessments</h3>
+        <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+          Timed corporate interview tests award bonus XP (up to 100 XP per test) and qualify your account for verified LinkedIn certificate badges.
+        </p>
+      </article>
+    </section>
+
+  </div>
+</Layout>

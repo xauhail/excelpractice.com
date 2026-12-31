@@ -1,23 +1,553 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '../styles/global.css';
+import ScrollToTop from '../components/ScrollToTop.astro';
+import { 
+  FileSpreadsheet, 
+  ArrowRight, 
+  Lock, 
+  ShieldCheck, 
+  CheckCircle2, 
+  Zap,
+  Sparkles,
+  Menu,
+  X,
+  ChevronDown,
+  User,
+  LogOut,
+  Award,
+  LayoutDashboard,
+  Play
+} from '@lucide/astro';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title: string;
+  description?: string;
+  keywords?: string;
+  canonicalUrl?: string;
+  ogType?: string;
+}
+
+const {
+  title,
+  description = 'Interactive Microsoft Excel exercises and online spreadsheet simulator. Practice VLOOKUP, XLOOKUP, INDEX MATCH, IF statements, and shortcuts with instant grading.',
+  keywords = 'excel practice, excel exercises, learn excel formulas, vlookup practice, xlookup exercises, excel interview test, spreadsheet tutorial, excel shortcuts trainer',
+  canonicalUrl = Astro.url.href,
+  ogType = 'website',
+} = Astro.props;
+
+const siteUrl = 'https://excelpractice.com';
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- SEO Meta Tags -->
+    <title>{title} | ExcelPractice</title>
+    <meta name="title" content={`${title} | ExcelPractice`} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="ExcelPractice Education" />
+
+    <!-- Open Graph and Facebook -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={`${title} | ExcelPractice`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="ExcelPractice" />
+    <meta property="og:image" content={`${siteUrl}/og-image.png`} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={`${title} | ExcelPractice`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteUrl}/og-image.png`} />
+
+    <!-- Schema.org JSON-LD structured data for rich snippets -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "ExcelPractice",
+      "url": "https://excelpractice.com",
+      "logo": "https://excelpractice.com/favicon.svg",
+      "description": "Interactive online browser spreadsheet exercises for mastering Microsoft Excel formulas, functions, and shortcuts.",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.00",
+        "priceCurrency": "USD",
+        "category": "Education"
+      }
+    })} />
+
+    <!-- Dodo Payments Checkout Script -->
+    <script src="https://cdn.jsdelivr.net/npm/dodopayments-checkout@latest/dist/index.js"></script>
+  </head>
+  <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-emerald-600 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <aside aria-label="Announcement" class="bg-slate-900 text-slate-300 px-4 py-2 text-xs font-medium text-center flex items-center justify-center space-x-2 border-b border-slate-800 whitespace-nowrap overflow-x-auto">
+      <span class="bg-emerald-500 text-slate-950 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center space-x-1 shrink-0">
+        <Sparkles class="w-3 h-3 inline" />
+        <span>Pro Pass</span>
+      </span>
+      <span class="truncate">Save 55% on the Annual Plan with LinkedIn Certificate and Interview Assessment Packs.</span>
+      <a href="/pricing" class="text-emerald-400 font-bold hover:text-emerald-300 ml-1 transition inline-flex items-center space-x-1 shrink-0">
+        <span>Claim Offer</span>
+        <ArrowRight class="w-3 h-3 inline" />
+      </a>
+    </aside>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        
+        <!-- Brand Logo -->
+        <a href="/" class="flex items-center space-x-2.5 group shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-black text-lg shadow-md group-hover:scale-105 transition-transform">
+            <FileSpreadsheet class="w-5 h-5 text-white" />
+          </div>
+          <div>
+            <div class="font-black text-slate-900 text-lg tracking-tight flex items-center whitespace-nowrap">
+              <span>Excel</span><span class="text-emerald-700">Practice</span>
+            </div>
+            <div class="text-[9px] text-slate-400 font-semibold tracking-wider uppercase -mt-0.5 whitespace-nowrap">
+              Spreadsheet Simulator
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links (Clean, Balanced & Modern SaaS Standard) -->
+        <nav aria-label="Main Navigation" class="hidden md:flex items-center space-x-1 lg:space-x-1.5 text-xs lg:text-sm font-semibold text-slate-600">
+          <a href="/practice" class="px-3 py-1.5 rounded-lg text-emerald-800 font-bold hover:bg-emerald-50 transition flex items-center space-x-1.5 whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+            <span>Practice</span>
+          </a>
+          <a href="/tracks" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition whitespace-nowrap">
+            Exercises
+          </a>
+          <a href="/formulas" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition whitespace-nowrap">
+            Formulas
+          </a>
+
+          <!-- Resources Dropdown (Shortcuts, Interview Prep, Certificate) -->
+          <div class="relative group" id="resources-dropdown-container">
+            <button 
+              type="button" 
+              class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition whitespace-nowrap flex items-center space-x-1 cursor-pointer"
+            >
+              <span>Resources</span>
+              <ChevronDown class="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 transition-transform group-hover:rotate-180" />
+            </button>
+            <div class="hidden group-hover:block absolute left-0 top-full pt-1.5 w-56 z-50">
+              <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-1.5 text-xs font-semibold text-slate-700">
+                <a href="/shortcuts" class="flex items-center space-x-2.5 px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-slate-900 transition">
+                  <Zap class="w-4 h-4 text-amber-500" />
+                  <div>
+                    <div class="font-bold text-slate-900">Shortcuts Drill</div>
+                    <div class="text-[10px] text-slate-500 font-normal">Physical key speed test</div>
+                  </div>
+                </a>
+                <a href="/interview-prep" class="flex items-center space-x-2.5 px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-slate-900 transition">
+                  <ShieldCheck class="w-4 h-4 text-blue-500" />
+                  <div>
+                    <div class="font-bold text-slate-900">Interview Prep</div>
+                    <div class="text-[10px] text-slate-500 font-normal">Corporate analyst tests</div>
+                  </div>
+                </a>
+                <a href="/certificate" class="flex items-center space-x-2.5 px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-slate-900 transition">
+                  <Award class="w-4 h-4 text-emerald-600" />
+                  <div>
+                    <div class="font-bold text-slate-900">LinkedIn Certificate</div>
+                    <div class="text-[10px] text-slate-500 font-normal">Verified skill credential</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <a href="/leaderboard" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition whitespace-nowrap">
+            Leaderboard
+          </a>
+          <a href="/blog" class="px-3 py-1.5 rounded-lg hover:text-slate-900 hover:bg-slate-100 transition whitespace-nowrap">
+            Blog
+          </a>
+          <a href="/pricing" class="px-3 py-1.5 rounded-lg text-emerald-800 font-bold hover:bg-emerald-50 transition whitespace-nowrap">
+            Pricing
+          </a>
+        </nav>
+
+        <!-- Right Side Primary Action CTAs -->
+        <!-- Guest Auth State (Clean, Uncluttered Standard) -->
+        <div id="nav-guest-actions" class="hidden sm:flex items-center space-x-2.5 shrink-0">
+          <a href="/login" class="text-xs font-semibold text-slate-700 hover:text-emerald-800 px-3 py-2 rounded-lg hover:bg-slate-100 transition whitespace-nowrap">
+            Log In
+          </a>
+          <a href="/signup" class="inline-flex items-center space-x-1.5 px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl shadow-sm hover:shadow-md transition whitespace-nowrap">
+            <span>Start Free</span>
+            <ArrowRight class="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        <!-- Authenticated User Profile Dropdown (Only this shows when logged in) -->
+        <div id="nav-user-actions" class="hidden relative items-center shrink-0">
+          <!-- Profile Trigger Button -->
+          <button 
+            id="profile-dropdown-btn" 
+            type="button" 
+            aria-expanded="false" 
+            aria-haspopup="true"
+            class="flex items-center space-x-2 py-1 pl-2.5 pr-2 bg-slate-100 hover:bg-slate-200/80 rounded-full border border-slate-200 transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          >
+            <span class="text-xs font-bold text-slate-800 max-w-[120px] truncate" id="nav-user-name">Alex Morgan</span>
+            <div class="w-7 h-7 rounded-full bg-emerald-700 text-white font-bold text-xs flex items-center justify-center shadow-sm" id="nav-user-avatar">
+              AM
+            </div>
+            <ChevronDown class="w-3.5 h-3.5 text-slate-500 transition-transform duration-200" id="dropdown-chevron" />
+          </button>
+
+          <!-- Floating Dropdown Sub-menu -->
+          <div 
+            id="profile-dropdown-menu" 
+            class="hidden absolute right-0 top-full mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-50 transition-all duration-150"
+          >
+            <!-- Dropdown User Info Header -->
+            <div class="px-4 py-3 border-b border-slate-100 bg-slate-50/70">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-900 truncate" id="dropdown-user-name">Alex Morgan</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800" id="dropdown-plan-badge">Pro Member</span>
+              </div>
+              <p class="text-[11px] text-slate-500 truncate mt-0.5" id="dropdown-user-email">alex@example.com</p>
+            </div>
+
+            <!-- Submenu Navigation Links -->
+            <div class="p-1.5 space-y-0.5 text-xs font-medium text-slate-700">
+              <a href="/dashboard" class="flex items-center space-x-2.5 px-3 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-900 transition">
+                <LayoutDashboard class="w-4 h-4 text-emerald-700" />
+                <span>Student Dashboard</span>
+              </a>
+              <a href="/practice" class="flex items-center space-x-2.5 px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-slate-900 transition">
+                <Play class="w-4 h-4 text-slate-500" />
+                <span>Resume Practice</span>
+              </a>
+              <a href="/certificate" class="flex items-center space-x-2.5 px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-slate-900 transition">
+                <Award class="w-4 h-4 text-slate-500" />
+                <span>LinkedIn Certificate</span>
+              </a>
+              <a href="/pricing" class="flex items-center space-x-2.5 px-3 py-2 rounded-xl hover:bg-slate-100 hover:text-slate-900 transition">
+                <Sparkles class="w-4 h-4 text-amber-500" />
+                <span>Membership & Plans</span>
+              </a>
+            </div>
+
+            <!-- Log Out Action in Submenu -->
+            <div class="p-1.5 pt-1 border-t border-slate-100">
+              <button 
+                id="nav-btn-logout" 
+                type="button" 
+                class="w-full flex items-center space-x-2.5 px-3 py-2 rounded-xl text-rose-600 hover:bg-rose-50 hover:text-rose-700 text-xs font-semibold transition cursor-pointer text-left"
+              >
+                <LogOut class="w-4 h-4 text-rose-500" />
+                <span>Log Out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Hamburger Button -->
+        <div class="flex items-center sm:hidden">
+          <button id="mobile-menu-toggle" aria-label="Toggle Navigation Menu" class="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+            <Menu class="w-6 h-6" id="menu-icon-open" />
+            <X class="w-6 h-6 hidden" id="menu-icon-close" />
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu-drawer" class="hidden sm:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-5 space-y-2 text-sm font-semibold text-slate-700 shadow-xl">
+        <a href="/practice" class="block px-3 py-2 rounded-lg text-emerald-800 font-bold bg-emerald-50">
+          Practice Workstation
+        </a>
+        <a href="/tracks" class="block px-3 py-2 rounded-lg hover:bg-slate-100">
+          Exercises
+        </a>
+        <a href="/shortcuts" class="block px-3 py-2 rounded-lg hover:bg-slate-100">
+          Shortcuts Drill
+        </a>
+        <a href="/formulas" class="block px-3 py-2 rounded-lg hover:bg-slate-100">
+          Formulas Guide
+        </a>
+        <a href="/interview-prep" class="block px-3 py-2 rounded-lg hover:bg-slate-100">
+          Interview Prep
+        </a>
+        <a href="/leaderboard" class="block px-3 py-2 rounded-lg hover:bg-slate-100">
+          Leaderboard
+        </a>
+        <a href="/blog" class="block px-3 py-2 rounded-lg hover:bg-slate-100">
+          Blog & Tutorials
+        </a>
+        <a href="/certificate" class="block px-3 py-2 rounded-lg hover:bg-slate-100">
+          Certificate
+        </a>
+        <a href="/pricing" class="block px-3 py-2 rounded-lg text-emerald-800 font-bold hover:bg-slate-100">
+          Pricing
+        </a>
+
+        <!-- Mobile Guest Buttons -->
+        <div id="mobile-guest-links" class="pt-3 border-t border-slate-100 flex flex-col gap-2">
+          <div class="grid grid-cols-2 gap-2">
+            <a href="/login" class="text-center py-2 text-xs font-bold text-slate-700 border border-slate-300 rounded-lg hover:bg-slate-50 transition">
+              Log In
+            </a>
+            <a href="/signup" class="text-center py-2 text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg hover:bg-emerald-100 transition">
+              Start Free
+            </a>
+          </div>
+          <a href="/pricing" class="w-full text-center py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg shadow-sm transition">
+            Get Pro Pass
+          </a>
+        </div>
+
+        <!-- Mobile User State -->
+        <div id="mobile-user-links" class="hidden pt-3 border-t border-slate-100 flex flex-col gap-2">
+          <a href="/dashboard" class="flex items-center justify-between px-3 py-2.5 bg-emerald-50 rounded-lg border border-emerald-200 text-xs font-bold text-emerald-900">
+            <span id="mobile-user-name">Alex Morgan</span>
+            <span>View Dashboard →</span>
+          </a>
+          <button id="mobile-btn-logout" class="w-full text-center py-2 text-xs font-bold text-rose-600 bg-rose-50 rounded-lg border border-rose-200 cursor-pointer">
+            Log Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Floating Scroll to Top Button -->
+    <ScrollToTop />
+
+    <!-- Global Trust and Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs border-t border-slate-800 mt-0">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+          <!-- Col 1: Brand Info -->
+          <div class="col-span-2">
+            <div class="flex items-center space-x-2 text-white font-bold text-lg">
+              <div class="w-7 h-7 rounded-lg bg-emerald-700 flex items-center justify-center text-white">
+                <FileSpreadsheet class="w-4 h-4 text-white" />
+              </div>
+              <span>ExcelPractice.com</span>
+            </div>
+            <p class="mt-3 text-slate-400 max-w-sm text-xs leading-relaxed">
+              The modern interactive simulator for Microsoft Excel. Practice real formulas, keyboard shortcuts, and financial models in your browser with automated grading and instant feedback.
+            </p>
+            <div class="mt-4 flex items-center space-x-3 text-[11px] text-slate-400">
+              <span class="inline-flex items-center space-x-1 px-2.5 py-1 rounded bg-slate-800 text-emerald-400 font-medium">
+                <Lock class="w-3 h-3 text-emerald-400" />
+                <span>Secured by Dodo Payments</span>
+              </span>
+              <span class="inline-flex items-center space-x-1 text-slate-400">
+                <ShieldCheck class="w-3.5 h-3.5 text-emerald-400" />
+                <span>30 Day Guarantee</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Col 2: Exercises & Tracks -->
+          <div>
+            <h4 class="text-white font-semibold mb-3">Curriculum Tracks</h4>
+            <ul class="space-y-2">
+              <li><a href="/tracks/fundamentals" class="hover:text-emerald-400 transition">Excel Fundamentals</a></li>
+              <li><a href="/tracks/core-aggregates" class="hover:text-emerald-400 transition">SUM, AVERAGE, COUNT</a></li>
+              <li><a href="/tracks/logic-conditions" class="hover:text-emerald-400 transition">IF and AND Statements</a></li>
+              <li><a href="/tracks/conditional-aggregates" class="hover:text-emerald-400 transition">SUMIF and COUNTIF</a></li>
+              <li><a href="/tracks/lookups-mastery" class="hover:text-emerald-400 transition">VLOOKUP and XLOOKUP</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Resources -->
+          <div>
+            <h4 class="text-white font-semibold mb-3">Practice Tools</h4>
+            <ul class="space-y-2">
+              <li><a href="/shortcuts" class="hover:text-emerald-400 transition">Keyboard Shortcuts Drill</a></li>
+              <li><a href="/formulas" class="hover:text-emerald-400 transition">Formula Cheat Sheet</a></li>
+              <li><a href="/interview-prep" class="hover:text-emerald-400 transition">Job Interview Tests</a></li>
+              <li><a href="/blog" class="hover:text-emerald-400 transition">Blog & Tutorials</a></li>
+              <li><a href="/certificate" class="hover:text-emerald-400 transition">LinkedIn Certificate</a></li>
+              <li><a href="/pricing" class="hover:text-emerald-400 transition">Pro Membership</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Popular Guides -->
+          <div>
+            <h4 class="text-white font-semibold mb-3">Popular Guides</h4>
+            <ul class="space-y-2">
+              <li><a href="/blog/xlookup-vs-vlookup-guide" class="hover:text-emerald-400 transition">XLOOKUP vs VLOOKUP</a></li>
+              <li><a href="/blog/index-match-two-way-lookup-tutorial" class="hover:text-emerald-400 transition">INDEX MATCH Tutorial</a></li>
+              <li><a href="/blog/sumifs-multi-criteria-formula-guide" class="hover:text-emerald-400 transition">SUMIFS Multi Criteria</a></li>
+              <li><a href="/blog/top-25-excel-shortcuts-save-hours" class="hover:text-emerald-400 transition">Top 25 Shortcuts</a></li>
+              <li><a href="/about" class="hover:text-emerald-400 transition">About ExcelPractice</a></li>
+              <li><a href="/contact" class="hover:text-emerald-400 transition">Contact & Support</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400">
+          <div>
+            © 2026 ExcelPractice.com. All rights reserved. Microsoft Excel is a trademark of Microsoft Corporation.
+          </div>
+          <div class="mt-2 sm:mt-0 flex flex-wrap gap-4">
+            <a href="/about" class="hover:text-emerald-400 transition">About Us</a>
+            <a href="/contact" class="hover:text-emerald-400 transition">Contact</a>
+            <a href="/privacy" class="hover:text-emerald-400 transition">Privacy Policy</a>
+            <a href="/terms" class="hover:text-emerald-400 transition">Terms of Service</a>
+            <a href="/refund" class="hover:text-emerald-400 transition">Refund Policy (Dodo Payments)</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+      const toggleBtn = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-menu-drawer');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      toggleBtn?.addEventListener('click', () => {
+        const isClosed = drawer?.classList.contains('hidden');
+        if (isClosed) {
+          drawer?.classList.remove('hidden');
+          iconOpen?.classList.add('hidden');
+          iconClose?.classList.remove('hidden');
+        } else {
+          drawer?.classList.add('hidden');
+          iconOpen?.classList.remove('hidden');
+          iconClose?.classList.add('hidden');
+        }
+      });
+
+      // Synchronize client-side Auth state in Header and Mobile Navigation
+      function syncHeaderAuth() {
+        try {
+          const raw = localStorage.getItem('excelpractice_auth_user');
+          const user = raw ? JSON.parse(raw) : null;
+          const guestActions = document.getElementById('nav-guest-actions');
+          const userActions = document.getElementById('nav-user-actions');
+          const mobileGuest = document.getElementById('mobile-guest-links');
+          const mobileUser = document.getElementById('mobile-user-links');
+
+          if (user && user.name) {
+            if (guestActions) {
+              guestActions.classList.add('hidden');
+              guestActions.classList.remove('sm:flex');
+            }
+            if (userActions) {
+              userActions.classList.remove('hidden');
+              userActions.classList.add('flex');
+            }
+            const nameEl = document.getElementById('nav-user-name');
+            const avatarEl = document.getElementById('nav-user-avatar');
+            const dropName = document.getElementById('dropdown-user-name');
+            const dropEmail = document.getElementById('dropdown-user-email');
+            const dropBadge = document.getElementById('dropdown-plan-badge');
+
+            if (nameEl) nameEl.textContent = user.name;
+            if (dropName) dropName.textContent = user.name;
+            if (dropEmail) dropEmail.textContent = user.email || 'student@excelpractice.com';
+            if (dropBadge) {
+              dropBadge.textContent = user.isPro ? 'Pro Member' : 'Free Learner';
+              dropBadge.className = user.isPro 
+                ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800' 
+                : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600';
+            }
+
+            if (avatarEl) {
+              const initials = user.name.split(' ').map((n: string) => n[0]).join('').substring(0, 2).toUpperCase() || 'U';
+              avatarEl.textContent = initials;
+              if (user.avatarColor) {
+                avatarEl.className = `w-7 h-7 rounded-full ${user.avatarColor} text-white font-bold text-xs flex items-center justify-center shadow-sm`;
+              }
+            }
+
+            if (mobileGuest) mobileGuest.classList.add('hidden');
+            if (mobileUser) mobileUser.classList.remove('hidden');
+            const mobileNameEl = document.getElementById('mobile-user-name');
+            if (mobileNameEl) mobileNameEl.textContent = user.name;
+          } else {
+            if (guestActions) {
+              guestActions.classList.remove('hidden');
+              guestActions.classList.add('sm:flex');
+            }
+            if (userActions) {
+              userActions.classList.add('hidden');
+              userActions.classList.remove('flex');
+            }
+            if (mobileGuest) mobileGuest.classList.remove('hidden');
+            if (mobileUser) mobileUser.classList.add('hidden');
+          }
+        } catch (e) {
+          console.error('Error syncing auth', e);
+        }
+      }
+
+      // Profile Dropdown Toggle Logic
+      const profileBtn = document.getElementById('profile-dropdown-btn');
+      const profileMenu = document.getElementById('profile-dropdown-menu');
+      const profileChevron = document.getElementById('dropdown-chevron');
+
+      profileBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = !profileMenu?.classList.contains('hidden');
+        if (isOpen) {
+          profileMenu?.classList.add('hidden');
+          profileChevron?.classList.remove('rotate-180');
+        } else {
+          profileMenu?.classList.remove('hidden');
+          profileChevron?.classList.add('rotate-180');
+        }
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!profileMenu?.contains(e.target as Node) && !profileBtn?.contains(e.target as Node)) {
+          profileMenu?.classList.add('hidden');
+          profileChevron?.classList.remove('rotate-180');
+        }
+      });
+
+      // Close dropdown on Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          profileMenu?.classList.add('hidden');
+          profileChevron?.classList.remove('rotate-180');
+        }
+      });
+
+      function handleLogout() {
+        localStorage.removeItem('excelpractice_auth_user');
+        localStorage.removeItem('excelpractice_user_pro');
+        localStorage.removeItem('excelpractice_student_name');
+        document.cookie = 'excelpractice_auth=; path=/; max-age=0';
+        window.location.href = '/';
+      }
+
+      document.getElementById('nav-btn-logout')?.addEventListener('click', handleLogout);
+      document.getElementById('mobile-btn-logout')?.addEventListener('click', handleLogout);
+
+      // Run on DOM ready and cross-window events
+      syncHeaderAuth();
+      window.addEventListener('storage', syncHeaderAuth);
+    </script>
+
+  </body>
+</html>

@@ -1,0 +1,151 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Award, Printer, Share2, CheckCircle2, FileSpreadsheet } from '@lucide/astro';
+---
+
+<Layout
+  title="Excel Certificate of Completion: Verify and Share on LinkedIn"
+  description="Earn your official ExcelPractice Certificate of Completion upon finishing the exercises. Showcase verified spreadsheet and financial modeling skills to employers."
+  keywords="excel certificate, excel certificate linkedin, verified excel credential, spreadsheet certificate of completion"
+>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs text-slate-500 mb-8 font-medium">
+      <a href="/" class="hover:text-slate-900 transition">Home</a>
+      <span class="text-slate-300">/</span>
+      <span class="text-slate-800 font-semibold">Certificate</span>
+    </nav>
+    <!-- Header -->
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="inline-flex items-center space-x-1.5 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">
+        <Award class="w-3.5 h-3.5" />
+        <span>Verified Credential</span>
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1">
+        Excel Certificate of Completion
+      </h1>
+      <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+        Stand out in candidate pools. Generate and verify your official credential to display directly on your LinkedIn profile, resume, or portfolio.
+      </p>
+    </div>
+
+    <!-- Student Name Customization Form -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="w-full sm:w-auto flex-1">
+        <label for="student-name-input" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+          Your Full Legal Name for Certificate:
+        </label>
+        <input 
+          type="text" 
+          id="student-name-input" 
+          placeholder="For example: Alexander Hamilton" 
+          value="Alexander Hamilton"
+          class="w-full px-3.5 py-2 border border-slate-300 rounded-lg text-sm text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-600"
+        />
+      </div>
+
+      <div class="flex items-center space-x-3 w-full sm:w-auto">
+        <button id="btn-update-cert" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg text-xs font-bold transition shadow-sm cursor-pointer">
+          Update Certificate
+        </button>
+        <button id="btn-print-cert" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition shadow-sm cursor-pointer flex items-center space-x-1.5">
+          <Printer class="w-3.5 h-3.5" />
+          <span>Print / PDF</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Realistic Official Certificate Layout -->
+    <article class="relative bg-white rounded-3xl border-8 border-double border-emerald-900/20 p-8 sm:p-12 md:p-16 shadow-2xl text-center overflow-hidden my-6" id="certificate-canvas">
+      <!-- Watermark Background -->
+      <div class="absolute inset-0 flex items-center justify-center opacity-[0.03] select-none pointer-events-none">
+        <span class="text-[180px] font-black text-emerald-900">EXCEL</span>
+      </div>
+
+      <!-- Top Crest & Header -->
+      <div class="flex items-center justify-center space-x-3 mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shadow-lg">
+          <FileSpreadsheet class="w-6 h-6 text-white" />
+        </div>
+      </div>
+
+      <div class="text-xs font-bold tracking-[0.3em] uppercase text-emerald-800 mb-2">
+        ExcelPractice Education Council
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-serif text-slate-900 tracking-tight mb-4">
+        Certificate of Mastery
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-500 uppercase tracking-widest mb-6">
+        This is to certify that
+      </p>
+
+      <!-- Student Name Display -->
+      <div class="my-6">
+        <span id="cert-name-display" class="text-3xl sm:text-4xl md:text-5xl font-serif font-black text-slate-900 border-b-2 border-emerald-700 pb-2 px-6 inline-block">
+          Alexander Hamilton
+        </span>
+      </div>
+
+      <p class="max-w-xl mx-auto text-xs sm:text-sm text-slate-600 leading-relaxed my-6 font-sans">
+        has successfully completed all rigorous curriculum modules, simulated spreadsheets, and advanced formula assessments in <strong class="text-slate-900 font-bold">Advanced Microsoft Excel and Financial Modeling</strong>, demonstrating mastery in VLOOKUP, XLOOKUP, INDEX MATCH, and Nested Logic.
+      </p>
+
+      <!-- Signatures and Credential Metadata -->
+      <footer class="mt-12 pt-8 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs text-slate-600">
+        <div>
+          <div class="font-serif italic text-base text-slate-900 font-bold">Sarah Jenkins, CFA</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">Head of Financial Curriculum</div>
+        </div>
+        <div class="flex flex-col items-center justify-center">
+          <div class="w-14 h-14 rounded-full border-2 border-dashed border-amber-600 flex items-center justify-center text-[10px] font-bold text-amber-700 uppercase p-1">
+            Verified Seal
+          </div>
+        </div>
+        <div>
+          <div class="font-mono font-bold text-slate-800" id="cert-date-display">November 28, 2026</div>
+          <div class="text-[10px] text-slate-400 font-mono mt-0.5" id="cert-id-display">ID: EXP 2026 98412</div>
+        </div>
+      </footer>
+    </article>
+
+    <!-- LinkedIn Share CTA -->
+    <div class="mt-8 text-center">
+      <a 
+        id="btn-share-linkedin" 
+        href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fexcelpractice.com%2Fcertificate" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        class="inline-flex items-center space-x-2 px-6 py-3 bg-[#0A66C2] hover:bg-[#004182] text-white font-bold rounded-xl text-xs shadow-md transition"
+      >
+        <Share2 class="w-4 h-4 text-white" />
+        <span>Add Credential to LinkedIn Profile</span>
+      </a>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const nameInput = document.getElementById('student-name-input') as HTMLInputElement;
+  const nameDisplay = document.getElementById('cert-name-display');
+  const btnUpdate = document.getElementById('btn-update-cert');
+  const btnPrint = document.getElementById('btn-print-cert');
+
+  // Load saved name from localStorage
+  const savedName = localStorage.getItem('excelpractice_student_name');
+  if (savedName && nameInput && nameDisplay) {
+    nameInput.value = savedName;
+    nameDisplay.textContent = savedName;
+  }
+
+  btnUpdate?.addEventListener('click', () => {
+    if (nameInput && nameDisplay) {
+      const val = nameInput.value.trim() || 'Valued Learner';
+      nameDisplay.textContent = val;
+      localStorage.setItem('excelpractice_student_name', val);
+    }
+  });
+
+  btnPrint?.addEventListener('click', () => {
+    window.print();
+  });
+</script>

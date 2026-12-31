@@ -1,0 +1,198 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { 
+  UserPlus, 
+  User, 
+  Mail, 
+  Lock, 
+  ArrowRight, 
+  CheckCircle2, 
+  ShieldCheck,
+  Sparkles,
+  FileSpreadsheet,
+  Eye,
+  EyeOff
+} from '@lucide/astro';
+---
+
+<Layout
+  title="Create Your Free Account: ExcelPractice"
+  description="Sign up for free on ExcelPractice. Track your spreadsheet exercise progress, climb the global leaderboard, and earn a verified LinkedIn certificate."
+  keywords="sign up excel practice, free excel account, learn excel online free"
+>
+  <div class="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full">
+      
+      <!-- Top Brand Header -->
+      <div class="text-center mb-8">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center mx-auto mb-4 shadow-md">
+          <FileSpreadsheet class="w-7 h-7 text-white" />
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+          Start practicing Excel today
+        </h1>
+        <p class="text-xs text-slate-600 mt-1.5">
+          Join over 40,000 learners. Free forever, no credit card required.
+        </p>
+      </div>
+
+      <!-- Registration Card -->
+      <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-xl">
+        <!-- Error Alert -->
+        <div id="signup-error-alert" class="hidden mb-5 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium">
+          <!-- Injected dynamically -->
+        </div>
+
+        <form id="signup-form" class="space-y-4">
+          <!-- Full Name Input -->
+          <div>
+            <label for="signup-name" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+              Full Legal Name (for Certificate)
+            </label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <User class="w-4 h-4" />
+              </div>
+              <input 
+                type="text" 
+                id="signup-name" 
+                required 
+                placeholder="e.g. Jordan Lee" 
+                class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition"
+              />
+            </div>
+          </div>
+
+          <!-- Email Input -->
+          <div>
+            <label for="signup-email" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+              Work or Personal Email
+            </label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <Mail class="w-4 h-4" />
+              </div>
+              <input 
+                type="email" 
+                id="signup-email" 
+                required 
+                placeholder="jordan@company.com" 
+                class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition"
+              />
+            </div>
+          </div>
+
+          <!-- Password Input -->
+          <div>
+            <label for="signup-password" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+              Choose Password (at least 6 characters)
+            </label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <Lock class="w-4 h-4" />
+              </div>
+              <input 
+                type="password" 
+                id="signup-password" 
+                required 
+                placeholder="••••••••" 
+                minlength="6"
+                class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition"
+              />
+              <button 
+                type="button" 
+                id="toggle-signup-password" 
+                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700 transition cursor-pointer"
+                aria-label="Toggle password visibility"
+              >
+                <Eye class="w-4 h-4" id="icon-signup-eye" />
+                <EyeOff class="w-4 h-4 hidden" id="icon-signup-eye-off" />
+              </button>
+            </div>
+          </div>
+
+          <!-- Terms Checkbox -->
+          <div class="text-[11px] text-slate-500 pt-1 leading-relaxed">
+            By signing up, you agree to our free educational platform guidelines. All starter exercises are completely free.
+          </div>
+
+          <!-- Submit Button -->
+          <button 
+            type="submit" 
+            id="btn-signup-submit"
+            class="w-full mt-4 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition duration-200 cursor-pointer flex items-center justify-center space-x-2"
+          >
+            <span>Create Free Account</span>
+            <ArrowRight class="w-4 h-4" />
+          </button>
+        </form>
+
+        <!-- Login Redirect -->
+        <div class="mt-6 text-center text-xs text-slate-600 pt-4 border-t border-slate-100">
+          Already have an account? 
+          <a href="/login" class="font-bold text-emerald-700 hover:underline ml-1">
+            Log in here
+          </a>
+        </div>
+      </div>
+
+      <!-- Trust Note -->
+      <div class="mt-6 text-center text-[11px] text-slate-400 flex items-center justify-center space-x-2">
+        <ShieldCheck class="w-3.5 h-3.5 text-emerald-600" />
+        <span>Free Tier Active • Save Your Exercise Progress Forever</span>
+      </div>
+
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { signUp, getCurrentUser } from '../lib/auth';
+
+  // If already logged in, redirect to dashboard
+  if (getCurrentUser()) {
+    window.location.href = '/dashboard';
+  }
+
+  const form = document.getElementById('signup-form') as HTMLFormElement;
+  const nameInput = document.getElementById('signup-name') as HTMLInputElement;
+  const emailInput = document.getElementById('signup-email') as HTMLInputElement;
+  const passInput = document.getElementById('signup-password') as HTMLInputElement;
+  const errorAlert = document.getElementById('signup-error-alert');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (errorAlert) errorAlert.classList.add('hidden');
+
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const pass = passInput.value;
+
+    const res = signUp(name, email, pass);
+    if (res.success) {
+      window.location.href = '/dashboard';
+    } else {
+      if (errorAlert) {
+        errorAlert.textContent = res.error || 'Failed to create account.';
+        errorAlert.classList.remove('hidden');
+      }
+    }
+  });
+
+  // Password visibility toggle
+  const togglePassBtn = document.getElementById('toggle-signup-password');
+  const eyeIcon = document.getElementById('icon-signup-eye');
+  const eyeOffIcon = document.getElementById('icon-signup-eye-off');
+
+  togglePassBtn?.addEventListener('click', () => {
+    const isPass = passInput.type === 'password';
+    passInput.type = isPass ? 'text' : 'password';
+    if (isPass) {
+      eyeIcon?.classList.add('hidden');
+      eyeOffIcon?.classList.remove('hidden');
+    } else {
+      eyeIcon?.classList.remove('hidden');
+      eyeOffIcon?.classList.add('hidden');
+    }
+  });
+</script>

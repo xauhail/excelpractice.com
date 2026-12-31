@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { 
+  FileSpreadsheet, 
+  ArrowRight, 
+  Home, 
+  BookOpen, 
+  HelpCircle, 
+  Search,
+  Sparkles
+} from '@lucide/astro';
+---
+
+<Layout
+  title="404: Page Not Found | ExcelPractice"
+  description="The spreadsheet page you requested could not be found. Check out our interactive exercises or return to the homepage."
+>
+  <div class="min-h-[75vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16">
+    <div class="max-w-xl w-full text-center">
+      
+      <!-- Excel-Themed #REF! / 404 Badge -->
+      <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-rose-100 text-rose-800 text-xs font-bold font-mono uppercase tracking-wider mb-6 border border-rose-200">
+        <span class="w-2 h-2 rounded-full bg-rose-600 animate-ping"></span>
+        <span>ERROR: #REF! Invalid Reference</span>
+      </div>
+
+      <!-- Main Visual Heading -->
+      <h1 class="text-6xl sm:text-7xl font-black text-slate-900 font-mono tracking-tight">
+        404
+      </h1>
+
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-2">
+        This cell reference is broken.
+      </h2>
+
+      <p class="mt-3 text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+        The page you are looking for has been moved, renamed, or deleted. Don't worry—our formula simulator and practice tracks are waiting for you.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a 
+          href="/" 
+          class="w-full sm:w-auto px-6 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs transition shadow-sm flex items-center justify-center space-x-2"
+        >
+          <Home class="w-4 h-4" />
+          <span>Return Home</span>
+        </a>
+        <a 
+          href="/practice" 
+          class="w-full sm:w-auto px-6 py-3 bg-white hover:bg-slate-50 text-slate-800 font-bold rounded-xl text-xs border border-slate-300 shadow-sm transition flex items-center justify-center space-x-2"
+        >
+          <FileSpreadsheet class="w-4 h-4 text-emerald-700" />
+          <span>Open Practice Workstation</span>
+        </a>
+      </div>
+
+      <!-- Quick Helpful Links -->
+      <div class="mt-12 pt-8 border-t border-slate-200">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">
+          Popular Practice Destinations
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-semibold">
+          <a href="/tracks" class="p-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-300 hover:text-emerald-800 shadow-sm transition">
+            Curriculum
+          </a>
+          <a href="/formulas" class="p-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-300 hover:text-emerald-800 shadow-sm transition">
+            Formulas
+          </a>
+          <a href="/shortcuts" class="p-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-300 hover:text-emerald-800 shadow-sm transition">
+            Shortcuts
+          </a>
+          <a href="/blog" class="p-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-300 hover:text-emerald-800 shadow-sm transition">
+            Tutorials
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</Layout>

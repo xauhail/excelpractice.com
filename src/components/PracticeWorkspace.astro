@@ -1,0 +1,639 @@
+---
+import { getAllExercises, TRACKS } from '../data/exercises';
+import { 
+  Sparkles, 
+  ArrowRight, 
+  CheckCircle2, 
+  HelpCircle, 
+  Lock, 
+  ShieldCheck, 
+  X,
+  Keyboard,
+  FileSpreadsheet,
+  Check
+} from '@lucide/astro';
+
+interface Props {
+  initialExerciseId?: string;
+}
+
+const { initialExerciseId } = Astro.props;
+const allExercises = getAllExercises();
+const currentEx = (initialExerciseId ? allExercises.find(e => e.id === initialExerciseId) : allExercises[0]) || allExercises[0];
+const currentTrack = TRACKS.find(t => t.id === currentEx.trackId) || TRACKS[0];
+const targetCol = currentEx.targetCell.charAt(0).toUpperCase();
+const targetRow = parseInt(currentEx.targetCell.substring(1), 10);
+---
+
+<div 
+  class="min-h-screen bg-[#F0F2F5] flex flex-col font-sans select-none" 
+  id="practice-app-root"
+  data-initial-id={currentEx.id}
+>
+
+  <!-- Top Dark Blue Breadcrumb Bar (Matching competitor exactly) -->
+  <header class="bg-[#111928] text-white px-4 py-2.5 flex items-center justify-between text-xs border-b border-slate-800 shrink-0">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-slate-300 font-medium truncate">
+      <a href="/tracks" class="hover:text-white transition flex items-center space-x-1.5 text-slate-300 shrink-0">
+        <FileSpreadsheet class="w-4 h-4 text-emerald-400" />
+        <span>Dashboard</span>
+      </a>
+      <span class="text-slate-600">&gt;</span>
+      <a href={`/tracks/${currentTrack.slug}`} class="text-slate-400 hover:text-white transition truncate" id="top-track-title">{currentTrack.title}</a>
+      <span class="text-slate-600">&gt;</span>
+      <span class="text-white font-semibold truncate" id="top-lesson-title">{currentEx.title}</span>
+    </nav>
+
+    <!-- Top Right Actions -->
+    <div class="flex items-center space-x-3 shrink-0">
+      <a href="/pricing" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs font-bold tracking-wide transition flex items-center space-x-1 shadow-sm">
+        <Sparkles class="w-3.5 h-3.5 text-amber-300" />
+        <span>Upgrade Pro</span>
+      </a>
+      <a href="/tracks" class="text-slate-400 hover:text-white text-xs transition">
+        Exit Practice
+      </a>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Workstation -->
+  <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+    
+    <!-- LEFT SIDEBAR: Course Curriculum & Lesson Navigation -->
+    <aside aria-label="Lesson List" class="w-full lg:w-72 bg-white border-r border-slate-200 flex flex-col shrink-0 lg:max-h-[calc(100vh-42px)] overflow-y-auto shadow-sm">
+      <div class="p-3.5 border-b border-slate-100 bg-slate-50 flex items-center justify-between sticky top-0 z-10">
+        <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Practice Lessons</span>
+        <span class="text-[11px] font-mono text-slate-500 font-semibold">{allExercises.length} Lessons</span>
+      </div>
+
+      <nav class="divide-y divide-slate-100 flex-1 overflow-y-auto" id="lesson-nav-list">
+        {allExercises.map((ex, idx) => {
+          const isActive = ex.id === currentEx.id;
+          return (
+            <button 
+              class={`w-full text-left px-4 py-3 flex items-start justify-between text-xs transition-colors cursor-pointer group ${
+                isActive 
+                  ? 'border-l-4 border-emerald-600 bg-emerald-50/50 text-slate-900 font-bold' 
+                  : 'hover:bg-slate-50 text-slate-600 border-l-4 border-transparent'
+              }`}
+              data-exercise-id={ex.id}
+              data-exercise-slug={ex.slug}
+            >
+              <div class="flex items-start space-x-2.5 flex-1 pr-2">
+                <span class={`font-mono text-[11px] shrink-0 mt-0.5 ${isActive ? 'text-emerald-700 font-bold' : 'text-slate-400'}`}>
+                  {idx + 1}.
+                </span>
+                <span class="line-clamp-2 leading-snug">{ex.title}</span>
+              </div>
+
+              {isActive ? (
+                <span class="px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-slate-400 text-white shrink-0 mt-0.5">
+                  IN PROGRESS
+                </span>
+              ) : ex.isFree ? (
+                <span class="text-[10px] text-slate-400 font-medium shrink-0 mt-0.5 group-hover:text-slate-600">Free</span>
+              ) : (
+                <Lock class="w-3 h-3 text-slate-300 shrink-0 mt-0.5 group-hover:text-amber-600" />
+              )}
+            </button>
+          );
+        })}
+      </nav>
+    </aside>
+
+    <!-- CENTER COLUMN: Interactive Workout Area (Matching Competitor Layout) -->
+    <main class="flex-1 bg-[#F8FAFC] flex flex-col justify-between overflow-y-auto p-4 sm:p-6 lg:p-8">
+      <div class="max-w-4xl mx-auto w-full">
+        
+        <!-- Lesson Title & Progress Track -->
+        <div class="mb-5">
+          <h1 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight" id="main-exercise-title">
+            {currentEx.title}
+          </h1>
+
+          <!-- Competitor Progress Bar -->
+          <div class="mt-2.5 flex items-center space-x-3">
+            <span class="text-xs font-bold text-slate-500 font-mono" id="progress-percent">0%</span>
+            <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-600 rounded-full transition-all duration-300" id="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instruction Prompt Box -->
+        <section aria-label="Exercise Objective" class="bg-white border-2 border-slate-300 rounded-xl p-5 mb-6 shadow-sm">
+          <p class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed" id="exercise-prompt-text">
+            {currentEx.objective}
+          </p>
+
+          <!-- Keycaps / Formula indicator preview -->
+          <div class="mt-4 flex flex-wrap items-center gap-2" id="keycaps-display">
+            {currentEx.acceptedFormulas.length > 0 && (
+              <>
+                <span class="text-xs text-slate-500 font-semibold mr-1">Target Formula Syntax:</span>
+                <code class="px-3 py-1 bg-slate-100 border border-slate-300 rounded font-mono font-bold text-emerald-800 text-xs shadow-inner">
+                  {currentEx.acceptedFormulas[0]}
+                </code>
+              </>
+            )}
+          </div>
+        </section>
+
+        <!-- The Interactive Spreadsheet Simulator -->
+        <section aria-label="Spreadsheet Canvas" class="bg-white border border-slate-300 rounded-xl shadow-sm overflow-hidden mb-6">
+          <!-- Quick Formula Bar -->
+          <div class="bg-slate-50 border-b border-slate-200 px-3 py-2 flex items-center space-x-2 text-xs">
+            <div class="w-14 text-center font-mono font-bold py-1 bg-white border border-slate-300 rounded text-slate-800 select-none shadow-inner" id="grid-name-box">
+              {currentEx.targetCell}
+            </div>
+            <span class="text-slate-400 font-serif italic text-sm font-bold select-none px-1">fx</span>
+            <input 
+              type="text" 
+              id="grid-formula-input"
+              class="flex-1 font-mono text-sm px-3 py-1.5 bg-white border border-slate-300 rounded focus:outline-none focus:ring-2 focus:ring-emerald-600 text-slate-900"
+              placeholder="Type formula (e.g. =A4+B4) and press Enter"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+
+          <!-- Spreadsheet Grid Table Container -->
+          <div class="overflow-x-auto bg-slate-100 p-3 sm:p-5">
+            <div class="inline-block min-w-full bg-white shadow-sm border border-slate-300 rounded overflow-hidden select-none">
+              <table class="border-collapse table-fixed w-full text-xs font-sans min-h-[160px]" id="practice-table">
+                <thead class="bg-slate-100 text-slate-600 font-bold border-b border-slate-300">
+                  <tr id="practice-header-row">
+                    <th class="w-12 border-r border-slate-300 py-2 bg-slate-200 text-center text-[10px] select-none font-bold text-slate-600">#</th>
+                    {currentEx.initialSheet.headers.map((h) => {
+                      const isTargetCol = h === targetCol;
+                      return (
+                        <th class={`border-r border-slate-300 py-2 px-3 text-center font-bold text-xs min-w-[90px] select-none transition-colors ${
+                          isTargetCol ? 'bg-emerald-200 text-emerald-950 font-black' : 'bg-slate-100 text-slate-700'
+                        }`}>
+                          {h}
+                        </th>
+                      );
+                    })}
+                  </tr>
+                </thead>
+                <tbody id="practice-grid-body" class="divide-y divide-slate-200 bg-white">
+                  {currentEx.initialSheet.rows.map((row, rIdx) => {
+                    const rowNum = rIdx + 1;
+                    const isTargetRow = rowNum === targetRow;
+                    return (
+                      <tr class="hover:bg-slate-50/50">
+                        <td class={`border-r border-slate-300 text-center font-mono font-bold text-xs w-12 py-2 select-none transition-colors ${
+                          isTargetRow ? 'bg-emerald-200 text-emerald-950 font-black' : 'bg-slate-100 text-slate-500'
+                        }`}>
+                          {rowNum}
+                        </td>
+                        {row.map((cellVal, cIdx) => {
+                          const colLetter = currentEx.initialSheet.headers[cIdx];
+                          const coord = `${colLetter}${rowNum}`;
+                          const isTargetCell = coord === currentEx.targetCell.toUpperCase();
+                          return (
+                            <td 
+                              id={`cell-${coord}`}
+                              class={`border-r border-slate-200 px-3 py-2 text-xs font-mono transition-colors relative cursor-pointer ${
+                                isTargetCell 
+                                  ? 'ring-2 ring-emerald-600 bg-emerald-50 text-emerald-950 font-bold z-10' 
+                                  : typeof cellVal === 'number' ? 'text-right text-slate-800' : 'text-left text-slate-800'
+                              }`}
+                            >
+                              {isTargetCell && (cellVal === '' || cellVal === null) ? (
+                                <span class="text-emerald-700/80 italic text-[11px] font-sans">Formula here</span>
+                              ) : (
+                                cellVal !== null && cellVal !== undefined ? String(cellVal) : ''
+                              )}
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Bottom Action Controls (Skip Question & Submit) -->
+      <footer class="max-w-4xl mx-auto w-full pt-4 border-t border-slate-200 flex items-center justify-between">
+        <button id="btn-skip-question" class="px-6 py-2.5 bg-white hover:bg-slate-100 text-slate-700 font-semibold rounded-full border border-slate-300 text-xs shadow-sm transition cursor-pointer">
+          Skip Question
+        </button>
+
+        <div class="flex items-center space-x-3">
+          <button id="btn-submit-answer" class="px-7 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-full text-xs shadow-md transition cursor-pointer flex items-center space-x-2">
+            <span>Check Formula (Enter)</span>
+            <ArrowRight class="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <!-- RIGHT SIDEBAR: Feedback Banner & Formula Assistant (Exact match of competitor screenshot) -->
+    <aside aria-label="Formula Assistant and Feedback" class="w-full lg:w-80 bg-white border-l border-slate-200 flex flex-col shrink-0 lg:max-h-[calc(100vh-42px)] shadow-sm">
+      
+      <!-- Top Feedback Banner -->
+      <div id="status-banner" class="p-4 bg-[#E27D18] text-white flex flex-col gap-2 transition-all duration-200 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sm tracking-wide" id="status-headline">Ready</span>
+          <button id="btn-close-banner" class="text-white/80 hover:text-white cursor-pointer" aria-label="Close message">
+            <X class="w-4 h-4" />
+          </button>
+        </div>
+        <p class="text-xs text-white/90 leading-tight" id="status-subtitle">
+          Enter your calculation in cell <strong id="status-target-cell">{currentEx.targetCell}</strong>.
+        </p>
+
+        <!-- Show Answer Button -->
+        <button id="btn-show-answer" class="w-full mt-1 py-1.5 px-3 bg-white/20 hover:bg-white/30 text-white border border-white/40 rounded-lg text-xs font-bold transition cursor-pointer">
+          Show Answer
+        </button>
+      </div>
+
+      <!-- Formula Assistant Pane -->
+      <div class="bg-[#111928] text-white px-4 py-2.5 flex items-center space-x-2 text-xs font-bold border-b border-slate-800">
+        <Sparkles class="w-4 h-4 text-amber-400" />
+        <span>Formula Assistant</span>
+      </div>
+
+      <div class="p-4 space-y-4 flex-1 overflow-y-auto text-xs text-slate-700">
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1">Target Cell:</h4>
+          <code class="px-2.5 py-1 bg-slate-100 border border-slate-300 rounded font-mono font-bold text-emerald-800" id="assistant-target-cell">
+            {currentEx.targetCell}
+          </code>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-slate-900 mb-1">Concept Overview:</h4>
+          <p class="text-slate-600 leading-relaxed" id="assistant-explanation">
+            {currentEx.explanation}
+          </p>
+        </div>
+
+        <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-1">
+          <div class="font-bold text-amber-900 flex items-center space-x-1">
+            <HelpCircle class="w-3.5 h-3.5 text-amber-700" />
+            <span>Need a Hint?</span>
+          </div>
+          <p class="text-amber-800 text-[11px] leading-relaxed" id="assistant-hint">
+            {currentEx.hint}
+          </p>
+        </div>
+
+        <!-- Answer Reveal Box (Hidden by default) -->
+        <div id="answer-reveal-box" class="hidden p-3 bg-emerald-50 border border-emerald-200 rounded-xl space-y-1.5">
+          <div class="font-bold text-emerald-900 text-xs">Accepted Formula:</div>
+          <code class="block font-mono font-bold text-emerald-800 bg-white p-2 rounded border border-emerald-200 text-xs" id="revealed-formula">
+            {currentEx.acceptedFormulas[0]}
+          </code>
+          <button id="btn-fill-answer" class="text-[11px] text-emerald-700 font-bold hover:underline cursor-pointer">
+            Insert formula into active cell →
+          </button>
+        </div>
+
+        <!-- Pro Upsell Card -->
+        <div class="mt-6 p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-center space-y-2">
+          <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto font-bold">
+            <Sparkles class="w-4 h-4 text-emerald-700" />
+          </div>
+          <div class="font-bold text-slate-900 text-xs">Unlock Pro Access</div>
+          <p class="text-[11px] text-slate-500 leading-snug">
+            Get all 80+ lessons, corporate interview tests, and your official LinkedIn Certificate.
+          </p>
+          <a href="/pricing" class="block w-full py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-bold text-xs transition shadow-sm">
+            Upgrade for $9 / mo
+          </a>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- Dynamic Workstation Module Script -->
+<script>
+  import confetti from 'canvas-confetti';
+  import { validateStudentAnswer, type SheetState } from '../lib/formulaEngine';
+  import { getAllExercises, TRACKS, type Exercise } from '../data/exercises';
+  import { markExerciseCompleted, updateUserXP } from '../lib/auth';
+
+  const root = document.getElementById('practice-app-root');
+  if (root) {
+    const allExercises: Exercise[] = getAllExercises();
+    const allTracks = TRACKS;
+    let currentExId = root.dataset.initialId || '';
+
+    // Check URL parameter (?lesson=slug or id)
+    const urlParams = new URLSearchParams(window.location.search);
+    const lessonParam = urlParams.get('lesson');
+    if (lessonParam) {
+      const match = allExercises.find(e => e.slug === lessonParam || e.id === lessonParam);
+      if (match) currentExId = match.id;
+    }
+
+    let activeIndex = allExercises.findIndex(e => e.id === currentExId);
+    if (activeIndex === -1) activeIndex = 0;
+
+    let currentEx = allExercises[activeIndex];
+    let currentSheet: SheetState = JSON.parse(JSON.stringify(currentEx.initialSheet));
+    let attemptCount = 0;
+
+    // DOM Elements
+    const titleEl = document.getElementById('main-exercise-title');
+    const topLessonEl = document.getElementById('top-lesson-title');
+    const promptEl = document.getElementById('exercise-prompt-text');
+    const formulaInput = document.getElementById('grid-formula-input') as HTMLInputElement;
+    const nameBox = document.getElementById('grid-name-box');
+    const statusHeadline = document.getElementById('status-headline');
+    const statusSubtitle = document.getElementById('status-subtitle');
+    const statusBanner = document.getElementById('status-banner');
+    const statusTargetCell = document.getElementById('status-target-cell');
+    const assistantTarget = document.getElementById('assistant-target-cell');
+    const assistantExpl = document.getElementById('assistant-explanation');
+    const assistantHint = document.getElementById('assistant-hint');
+    const revealedFormula = document.getElementById('revealed-formula');
+    const answerRevealBox = document.getElementById('answer-reveal-box');
+    const progressBarFill = document.getElementById('progress-bar-fill');
+    const progressPercent = document.getElementById('progress-percent');
+    const keycapsContainer = document.getElementById('keycaps-display');
+
+    function renderExercise(idx: number, pushUrl = true) {
+      activeIndex = idx;
+      currentEx = allExercises[activeIndex];
+      currentSheet = JSON.parse(JSON.stringify(currentEx.initialSheet));
+      attemptCount = 0;
+
+      // Update URL query string
+      if (pushUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('lesson', currentEx.slug);
+        window.history.pushState({ lessonSlug: currentEx.slug }, '', url);
+      }
+
+      // Update Texts
+      if (titleEl) titleEl.textContent = currentEx.title;
+      if (topLessonEl) topLessonEl.textContent = currentEx.title;
+      const topTrackEl = document.getElementById('top-track-title') as HTMLAnchorElement;
+      if (topTrackEl) {
+        const trk = allTracks.find(t => t.id === currentEx.trackId);
+        if (trk) {
+          topTrackEl.textContent = trk.title;
+          topTrackEl.href = `/tracks/${trk.slug}`;
+        }
+      }
+      if (promptEl) promptEl.textContent = currentEx.objective;
+      if (nameBox) nameBox.textContent = currentEx.targetCell;
+      if (formulaInput) {
+        formulaInput.value = '';
+        formulaInput.focus();
+      }
+      if (assistantTarget) assistantTarget.textContent = currentEx.targetCell;
+      if (assistantExpl) assistantExpl.textContent = currentEx.explanation;
+      if (assistantHint) assistantHint.textContent = currentEx.hint;
+      if (revealedFormula) revealedFormula.textContent = currentEx.acceptedFormulas[0];
+      if (answerRevealBox) answerRevealBox.classList.add('hidden');
+
+      // Reset status banner
+      if (statusBanner) {
+        statusBanner.className = 'p-4 bg-slate-800 text-white flex flex-col gap-2 transition-all duration-200';
+      }
+      if (statusHeadline) statusHeadline.textContent = 'Ready';
+      if (statusSubtitle) statusSubtitle.innerHTML = `Enter your calculation in cell <strong class="text-emerald-400 font-mono">${currentEx.targetCell}</strong>.`;
+
+      // Progress bar
+      const pct = Math.round(((activeIndex + 1) / allExercises.length) * 100);
+      if (progressBarFill) progressBarFill.style.width = `${pct}%`;
+      if (progressPercent) progressPercent.textContent = `${pct}%`;
+
+      // Render Keycaps/Formula Syntax Box
+      if (keycapsContainer) {
+        keycapsContainer.innerHTML = '';
+        if (currentEx.acceptedFormulas.length > 0) {
+          const primary = currentEx.acceptedFormulas[0];
+          const span = document.createElement('span');
+          span.className = 'text-xs text-slate-500 font-semibold mr-1';
+          span.textContent = 'Target Formula Syntax:';
+          keycapsContainer.appendChild(span);
+
+          const code = document.createElement('code');
+          code.className = 'px-3 py-1 bg-slate-100 border border-slate-300 rounded font-mono font-bold text-emerald-800 text-xs shadow-inner';
+          code.textContent = primary;
+          keycapsContainer.appendChild(code);
+        }
+      }
+
+      // Update Left Sidebar Active State
+      const navButtons = document.querySelectorAll('#lesson-nav-list button');
+      navButtons.forEach((btn, i) => {
+        if (i === activeIndex) {
+          btn.className = 'w-full text-left px-4 py-3 flex items-start justify-between text-xs transition-colors cursor-pointer border-l-4 border-emerald-600 bg-emerald-50/50 text-slate-900 font-bold';
+          btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        } else {
+          btn.className = 'w-full text-left px-4 py-3 flex items-start justify-between text-xs transition-colors cursor-pointer hover:bg-slate-50 text-slate-600 border-l-4 border-transparent';
+        }
+      });
+
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const headerRow = document.getElementById('practice-header-row');
+      const gridBody = document.getElementById('practice-grid-body');
+      if (!headerRow || !gridBody) return;
+
+      headerRow.innerHTML = '<th class="w-12 border-r border-slate-300 py-2 bg-slate-200 text-center text-[10px] select-none font-bold text-slate-600">#</th>';
+      gridBody.innerHTML = '';
+
+      const targetCol = currentEx.targetCell.charAt(0).toUpperCase();
+      const targetRow = parseInt(currentEx.targetCell.substring(1), 10);
+
+      // Render Header Letters (A, B, C, D...)
+      currentSheet.headers.forEach(h => {
+        const th = document.createElement('th');
+        const isTargetCol = h === targetCol;
+        th.className = `border-r border-slate-300 py-2 px-3 text-center font-bold text-xs min-w-[90px] select-none transition-colors ${
+          isTargetCol ? 'bg-emerald-200 text-emerald-950 font-black' : 'bg-slate-100 text-slate-700'
+        }`;
+        th.textContent = h;
+        headerRow.appendChild(th);
+      });
+
+      // Render Sheet Rows (1, 2, 3...)
+      currentSheet.rows.forEach((row, rIdx) => {
+        const rowNum = rIdx + 1;
+        const isTargetRow = rowNum === targetRow;
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/50';
+
+        // Row Header Cell (#)
+        const thRow = document.createElement('td');
+        thRow.className = `border-r border-slate-300 text-center font-mono font-bold text-xs w-12 py-2 select-none transition-colors ${
+          isTargetRow ? 'bg-emerald-200 text-emerald-950 font-black' : 'bg-slate-100 text-slate-500'
+        }`;
+        thRow.textContent = String(rowNum);
+        tr.appendChild(thRow);
+
+        // Grid Cells
+        row.forEach((cellVal, cIdx) => {
+          const colLetter = currentSheet.headers[cIdx];
+          const coord = `${colLetter}${rowNum}`;
+          const isTargetCell = coord === currentEx.targetCell.toUpperCase();
+
+          const td = document.createElement('td');
+          td.id = `cell-${coord}`;
+          td.className = `border-r border-slate-200 px-3 py-2 text-xs font-mono transition-colors relative cursor-pointer ${
+            isTargetCell 
+              ? 'ring-2 ring-emerald-600 bg-emerald-50 text-emerald-950 font-bold z-10' 
+              : typeof cellVal === 'number' ? 'text-right text-slate-800' : 'text-left text-slate-800'
+          }`;
+
+          if (isTargetCell && (cellVal === '' || cellVal === null)) {
+            td.innerHTML = `<span class="text-emerald-700/80 italic text-[11px] font-sans">Formula here</span>`;
+          } else {
+            td.textContent = cellVal !== null && cellVal !== undefined ? String(cellVal) : '';
+          }
+
+          td.addEventListener('click', () => {
+            if (nameBox) nameBox.textContent = coord;
+            if (coord === currentEx.targetCell.toUpperCase() && formulaInput) {
+              formulaInput.focus();
+            }
+          });
+
+          tr.appendChild(td);
+        });
+
+        gridBody.appendChild(tr);
+      });
+    }
+
+    // Check Answer Handler
+    function checkAnswer() {
+      if (!formulaInput) return;
+      const studentInput = formulaInput.value.trim();
+
+      const result = validateStudentAnswer(
+        studentInput, 
+        currentEx.acceptedFormulas, 
+        currentEx.expectedValue, 
+        currentSheet
+      );
+
+      if (result.isCorrect) {
+        // Success
+        if (statusBanner) {
+          statusBanner.className = 'p-4 bg-emerald-700 text-white flex flex-col gap-2 transition-all duration-200 shadow-md';
+        }
+        if (statusHeadline) statusHeadline.textContent = 'Correct!';
+        if (statusSubtitle) statusSubtitle.textContent = result.message;
+
+        // Update grid cell
+        const targetCol = currentEx.targetCell.charAt(0).toUpperCase();
+        const targetRow = parseInt(currentEx.targetCell.substring(1), 10) - 1;
+        const colIdx = currentSheet.headers.indexOf(targetCol);
+        if (colIdx >= 0 && targetRow >= 0 && targetRow < currentSheet.rows.length) {
+          currentSheet.rows[targetRow][colIdx] = result.evaluatedValue;
+          renderGrid();
+        }
+
+        // Fire Confetti
+        confetti({
+          particleCount: 80,
+          spread: 60,
+          origin: { y: 0.6 }
+        });
+
+        // Save progress to LocalStorage & Auth Engine
+        try {
+          const completedKey = 'excelpractice_completed_exercises';
+          const existing: string[] = JSON.parse(localStorage.getItem(completedKey) || '[]');
+          if (!existing.includes(currentEx.id)) {
+            existing.push(currentEx.id);
+            localStorage.setItem(completedKey, JSON.stringify(existing));
+          }
+          // Award XP and record progress in auth profile
+          markExerciseCompleted(currentEx.id);
+          updateUserXP(25);
+        } catch (e) {
+          console.error(e);
+        }
+
+        // Advance to next lesson after celebration
+        setTimeout(() => {
+          if (activeIndex < allExercises.length - 1) {
+            renderExercise(activeIndex + 1);
+          }
+        }, 1500);
+
+      } else {
+        // Incorrect
+        attemptCount++;
+        if (statusBanner) {
+          statusBanner.className = 'p-4 bg-[#E27D18] text-white flex flex-col gap-2 transition-all duration-200 shadow-md';
+        }
+        if (statusHeadline) statusHeadline.textContent = `Incorrect (${attemptCount})`;
+        if (statusSubtitle) statusSubtitle.textContent = result.message;
+      }
+    }
+
+    // Listeners
+    document.getElementById('btn-submit-answer')?.addEventListener('click', checkAnswer);
+    formulaInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        checkAnswer();
+      }
+    });
+
+    document.getElementById('btn-skip-question')?.addEventListener('click', () => {
+      if (activeIndex < allExercises.length - 1) {
+        renderExercise(activeIndex + 1);
+      } else {
+        renderExercise(0);
+      }
+    });
+
+    document.getElementById('btn-show-answer')?.addEventListener('click', () => {
+      answerRevealBox?.classList.remove('hidden');
+    });
+
+    document.getElementById('btn-fill-answer')?.addEventListener('click', () => {
+      if (formulaInput && currentEx.acceptedFormulas.length > 0) {
+        formulaInput.value = currentEx.acceptedFormulas[0];
+        formulaInput.focus();
+      }
+    });
+
+    document.getElementById('btn-close-banner')?.addEventListener('click', () => {
+      if (statusBanner) statusBanner.classList.add('hidden');
+    });
+
+    // Sidebar button clicks
+    const lessonButtons = document.querySelectorAll('#lesson-nav-list button');
+    lessonButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        renderExercise(idx);
+      });
+    });
+
+    // Browser back/forward history support
+    window.addEventListener('popstate', (e) => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const lesson = urlParams.get('lesson');
+      if (lesson) {
+        const idx = allExercises.findIndex(ex => ex.slug === lesson || ex.id === lesson);
+        if (idx !== -1) renderExercise(idx, false);
+      }
+    });
+
+    // Initial load
+    renderExercise(activeIndex, false);
+  }
+</script>

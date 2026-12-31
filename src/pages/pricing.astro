@@ -1,0 +1,224 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { PRICING_PLANS } from '../lib/dodoPayments';
+import { 
+  Check, 
+  ArrowRight, 
+  Lock, 
+  ShieldCheck, 
+  Sparkles, 
+  Star, 
+  HelpCircle,
+  FileSpreadsheet
+} from '@lucide/astro';
+---
+
+<Layout
+  title="Pricing and Plans: ExcelPractice Pro Membership"
+  description="Upgrade to ExcelPractice Pro. Unlock 80+ interactive spreadsheet exercises, investment banking interview tests, and an official LinkedIn Certificate."
+  keywords="excel practice pricing, excel exercises pro, dodo payments excel, buy excel course, spreadsheet certification cost"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs text-slate-500 mb-8 font-medium">
+      <a href="/" class="hover:text-slate-900 transition">Home</a>
+      <span class="text-slate-300">/</span>
+      <span class="text-slate-800 font-semibold">Pricing</span>
+    </nav>
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
+        <Sparkles class="w-3.5 h-3.5" />
+        <span>Simple Transparent Pricing</span>
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight">
+        Invest in your skills. Unlock high paying finance and data roles.
+      </h1>
+      <p class="text-slate-600 text-base mt-4 leading-relaxed">
+        Join over 40,000 corporate professionals. All plans come with our 30 day no questions asked money back guarantee.
+      </p>
+
+      <!-- Trust Badges -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-500">
+        <span class="flex items-center space-x-1.5">
+          <Lock class="w-4 h-4 text-emerald-700" />
+          <span>Powered by Dodo Payments</span>
+        </span>
+        <span class="text-slate-300">•</span>
+        <span class="flex items-center space-x-1.5">
+          <ShieldCheck class="w-4 h-4 text-emerald-700" />
+          <span>Instant Access and Receipt</span>
+        </span>
+        <span class="text-slate-300">•</span>
+        <span class="flex items-center space-x-1.5">
+          <Check class="w-4 h-4 text-emerald-700" />
+          <span>30 Day Money Back Guarantee</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Pricing Cards Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-20">
+      {PRICING_PLANS.map((plan) => (
+        <section class={`rounded-3xl p-8 flex flex-col justify-between transition-all duration-200 relative ${
+          plan.popular 
+            ? 'bg-slate-900 text-white shadow-2xl ring-2 ring-emerald-500 scale-105 z-10' 
+            : 'bg-white text-slate-900 border border-slate-200 shadow-md'
+        }`}>
+          {plan.badge && (
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-emerald-500 text-slate-950 font-black text-[10px] uppercase tracking-wider py-1 px-3.5 rounded-full shadow-md">
+              {plan.badge}
+            </div>
+          )}
+
+          <div>
+            <div class="flex items-center justify-between">
+              <h2 class={`text-xl font-bold ${plan.popular ? 'text-white' : 'text-slate-900'}`}>{plan.name}</h2>
+            </div>
+            <p class={`text-xs mt-1.5 leading-relaxed ${plan.popular ? 'text-slate-300' : 'text-slate-500'}`}>{plan.tagline}</p>
+
+            <!-- Price -->
+            <div class="mt-6 flex items-baseline space-x-1">
+              <span class="text-4xl sm:text-5xl font-black tracking-tight">{plan.price}</span>
+              <span class={`text-xs font-bold uppercase tracking-wider ${plan.popular ? 'text-slate-400' : 'text-slate-500'}`}>{plan.period}</span>
+            </div>
+
+            <!-- Features List -->
+            <div class="mt-8 pt-6 border-t border-slate-100/20 space-y-3">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-500">
+                What is Included
+              </div>
+              <ul class="space-y-2.5 text-xs">
+                {plan.features.map((f) => (
+                  <li class="flex items-start space-x-2.5">
+                    <Check class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                    <span class={plan.popular ? 'text-slate-200' : 'text-slate-700'}>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Checkout Trigger Button (Dodo Payments) -->
+          <div class="mt-8 pt-6">
+            <button 
+              class="dodo-checkout-btn w-full py-3.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg transition duration-200 cursor-pointer flex items-center justify-center space-x-2"
+              data-product-id={plan.dodoProductId}
+              class:list={[
+                plan.popular 
+                  ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-emerald-500/25' 
+                  : 'bg-slate-900 hover:bg-slate-800 text-white'
+              ]}
+            >
+              <span>{plan.ctaText}</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </button>
+            <div class="text-center text-[10px] text-slate-400 mt-2 flex items-center justify-center space-x-1">
+              <Lock class="w-3 h-3 text-emerald-500" />
+              <span>Instant activation via Dodo Payments</span>
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <!-- Free vs Pro Feature Comparison Table -->
+    <section class="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm mb-20">
+      <header class="p-6 bg-slate-50 border-b border-slate-200 text-center">
+        <h2 class="text-xl font-bold text-slate-900">Feature Matrix: Free vs Pro Pass</h2>
+      </header>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-400 font-semibold uppercase text-[10px]">
+              <th class="py-3 px-6">Capability</th>
+              <th class="py-3 px-6 text-center">Free Tier</th>
+              <th class="py-3 px-6 text-center bg-emerald-50/50 text-emerald-800">Pro Pass</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr>
+              <td class="py-3.5 px-6 font-semibold text-slate-900">Interactive Spreadsheet Simulator</td>
+              <td class="py-3.5 px-6 text-center text-emerald-700 font-bold">Included</td>
+              <td class="py-3.5 px-6 text-center bg-emerald-50/50 text-emerald-700 font-bold">Included</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-6 font-semibold text-slate-900">Introductory Formula Lessons</td>
+              <td class="py-3.5 px-6 text-center text-emerald-700 font-bold">15 Lessons</td>
+              <td class="py-3.5 px-6 text-center bg-emerald-50/50 text-emerald-700 font-bold">All 80+ Lessons</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-6 font-semibold text-slate-900">Advanced Tracks: XLOOKUP, INDEX MATCH, Financial</td>
+              <td class="py-3.5 px-6 text-center text-slate-400 font-bold">Not Available</td>
+              <td class="py-3.5 px-6 text-center bg-emerald-50/50 text-emerald-700 font-bold">Fully Unlocked</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-6 font-semibold text-slate-900">Wall Street and Big 4 Interview Assessments</td>
+              <td class="py-3.5 px-6 text-center text-slate-400 font-bold">Not Available</td>
+              <td class="py-3.5 px-6 text-center bg-emerald-50/50 text-emerald-700 font-bold">Complete Pack</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-6 font-semibold text-slate-900">Verifiable LinkedIn Certificate of Completion</td>
+              <td class="py-3.5 px-6 text-center text-slate-400 font-bold">Not Available</td>
+              <td class="py-3.5 px-6 text-center bg-emerald-50/50 text-emerald-700 font-bold">Official Credential</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 px-6 font-semibold text-slate-900">Downloadable Real Corporate XLSX Files</td>
+              <td class="py-3.5 px-6 text-center text-slate-400 font-bold">Not Available</td>
+              <td class="py-3.5 px-6 text-center bg-emerald-50/50 text-emerald-700 font-bold">Included</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="max-w-3xl mx-auto">
+      <h2 class="text-2xl font-black text-slate-900 text-center mb-8">Frequently Asked Questions</h2>
+      <div class="space-y-4 text-xs">
+        <details class="bg-white rounded-xl border border-slate-200 p-4 open:border-emerald-300">
+          <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between text-sm">
+            <span>How does Dodo Payments checkout work?</span>
+            <HelpCircle class="w-4 h-4 text-emerald-700" />
+          </summary>
+          <p class="mt-3 text-slate-600 leading-relaxed">
+            Dodo Payments is our authorized Merchant of Record. You can checkout securely in seconds using credit cards, Apple Pay, Google Pay, or local payment methods in over 135 countries with automatic localized currency and sales tax compliance.
+          </p>
+        </details>
+
+        <details class="bg-white rounded-xl border border-slate-200 p-4 open:border-emerald-300">
+          <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between text-sm">
+            <span>Can I cancel my subscription at any time?</span>
+            <HelpCircle class="w-4 h-4 text-emerald-700" />
+          </summary>
+          <p class="mt-3 text-slate-600 leading-relaxed">
+            Yes. You can cancel your subscription with a single click inside your account or billing receipt email at any time. You will continue to have full Pro access until the end of your billing cycle.
+          </p>
+        </details>
+
+        <details class="bg-white rounded-xl border border-slate-200 p-4 open:border-emerald-300">
+          <summary class="font-bold text-slate-900 cursor-pointer list-none flex items-center justify-between text-sm">
+            <span>What is the 30 day money back guarantee?</span>
+            <HelpCircle class="w-4 h-4 text-emerald-700" />
+          </summary>
+          <p class="mt-3 text-slate-600 leading-relaxed">
+            If you do not feel significantly more confident in your Excel skills within 30 days of joining Pro, just reply to your receipt email and Dodo Payments will promptly refund your entire purchase price without hesitation.
+          </p>
+        </details>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  import { openDodoCheckout } from '../lib/dodoPayments';
+
+  const buttons = document.querySelectorAll('.dodo-checkout-btn');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const target = e.currentTarget as HTMLButtonElement;
+      const productId = target.dataset.productId || 'pdt_pro_annual';
+      openDodoCheckout(productId);
+    });
+  });
+</script>

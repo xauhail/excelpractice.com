@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ShortcutTrainer from '../components/ShortcutTrainer.astro';
+import { Zap, Lightbulb, ArrowRight, Keyboard, ShieldCheck } from '@lucide/astro';
+---
+
+<Layout
+  title="Excel Keyboard Shortcuts Trainer: Speed Drill Simulator"
+  description="Practice essential Microsoft Excel keyboard shortcuts directly in your browser. Master navigation, formula entry, formatting, and selection without touching your mouse."
+  keywords="excel shortcuts trainer, learn excel keyboard shortcuts, excel speed drill, excel shortcut keys, f4 shortcut excel, autosum shortcut"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs text-slate-500 mb-8 font-medium">
+      <a href="/" class="hover:text-slate-900 transition">Home</a>
+      <span class="text-slate-300">/</span>
+      <span class="text-slate-800 font-semibold">Shortcuts Trainer</span>
+    </nav>
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="inline-flex items-center space-x-1.5 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">
+        <Zap class="w-3.5 h-3.5 text-amber-500" />
+        <span>Mouse Free Productivity</span>
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1">
+        Excel Keyboard Shortcuts Trainer
+      </h1>
+      <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+        Top financial analysts and Excel power users rarely touch the mouse. Practice these essential shortcuts on your physical keyboard to build instant muscle memory.
+      </p>
+    </div>
+
+    <!-- Interactive Component -->
+    <div class="mb-12">
+      <ShortcutTrainer />
+    </div>
+
+    <!-- Extended Shortcut Categories -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center space-x-2">
+          <Zap class="w-4 h-4 text-emerald-700" />
+          <span>Top 10 Speed Shortcuts for Wall Street and Big 4</span>
+        </h3>
+        <ul class="space-y-3 text-xs text-slate-700">
+          <li class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <span>Edit Active Cell</span>
+            <kbd class="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono font-bold text-slate-800">F2</kbd>
+          </li>
+          <li class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <span>Toggle Absolute and Relative Reference</span>
+            <kbd class="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono font-bold text-slate-800">F4</kbd>
+          </li>
+          <li class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <span>AutoSum Above or Left</span>
+            <kbd class="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono font-bold text-slate-800">Alt + =</kbd>
+          </li>
+          <li class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <span>Format Cells Dialog</span>
+            <kbd class="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono font-bold text-slate-800">Ctrl + 1</kbd>
+          </li>
+          <li class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <span>Select to Edge of Current Data Region</span>
+            <kbd class="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono font-bold text-slate-800">Ctrl + Shift + Arrow</kbd>
+          </li>
+          <li class="flex items-center justify-between pb-2 border-b border-slate-100">
+            <span>Create Excel Table</span>
+            <kbd class="px-2 py-1 bg-slate-100 border border-slate-300 rounded font-mono font-bold text-slate-800">Ctrl + T</kbd>
+          </li>
+        </ul>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center space-x-2">
+          <Lightbulb class="w-4 h-4 text-amber-600" />
+          <span>How to Train Yourself to Ditch the Mouse</span>
+        </h3>
+        <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+          <p>
+            1. <strong>Unplug your mouse for 30 minutes daily:</strong> Force yourself to navigate sheets using only arrow keys, Ctrl with arrows, and Tab or Enter.
+          </p>
+          <p>
+            2. <strong>Master the Alt Key ribbon navigation:</strong> Tap <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded font-mono">Alt</kbd> once to reveal shortcut letters for every menu item in Microsoft Excel.
+          </p>
+          <p>
+            3. <strong>Practice formula typing without clicking:</strong> Instead of clicking with a mouse, use arrow keys while typing a formula like <code class="font-mono text-emerald-800 font-bold">=SUM(</code> to navigate to source cells.
+          </p>
+          <div class="pt-3">
+            <a href="/tracks" class="inline-flex items-center space-x-1.5 text-emerald-700 font-bold hover:text-emerald-800">
+              <span>Practice in the Simulator</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>

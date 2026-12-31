@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { ShieldCheck, ChevronRight, FileText } from '@lucide/astro';
+---
+
+<Layout
+  title="Terms of Service: ExcelPractice"
+  description="Read the official ExcelPractice Terms of Service governing your use of our spreadsheet simulator, learning tracks, and Dodo Payments subscriptions."
+  keywords="excelpractice terms of service, user agreement, course terms"
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs font-semibold text-slate-500 mb-6">
+      <a href="/" class="hover:text-emerald-800 transition">Home</a>
+      <ChevronRight class="w-3.5 h-3.5 text-slate-400" />
+      <span class="text-slate-900 font-bold">Terms of Service</span>
+    </nav>
+
+    <!-- Header -->
+    <header class="mb-10 pb-6 border-b border-slate-200">
+      <div class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-800 mb-3">
+        <FileText class="w-3.5 h-3.5 text-slate-700" />
+        <span>Legal Terms & User Agreement</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+        Terms of Service
+      </h1>
+      <p class="text-xs text-slate-500 mt-2">
+        Effective Date: November 28, 2026 • Last Updated: November 28, 2026
+      </p>
+    </header>
+
+    <!-- Content Body -->
+    <div class="prose prose-slate max-w-none text-xs sm:text-sm text-slate-700 leading-relaxed space-y-6">
+      
+      <p>
+        Welcome to <strong>ExcelPractice</strong>. By accessing or using our website, online spreadsheet simulator, learning curriculum, and digital tools located at <a href="https://excelpractice.com" class="text-emerald-700 underline font-semibold">excelpractice.com</a>, you agree to be bound by these Terms of Service ("Terms"). If you do not agree to all provisions of these Terms, please do not use our services.
+      </p>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">1. Description of Service & Educational Purpose</h2>
+      <p>
+        ExcelPractice is an independent interactive educational platform designed to help students, job seekers, and corporate professionals practice spreadsheet calculations, formula authoring, and keyboard shortcuts. <strong>Microsoft Excel</strong> is a registered trademark of Microsoft Corporation. ExcelPractice is an independent training provider and is not affiliated with, endorsed by, or sponsored by Microsoft Corporation.
+      </p>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">2. User Accounts & Security</h2>
+      <p>
+        To access certain exercises, track your progress, or receive a LinkedIn Certificate of Completion, you must register for an account. You agree to provide accurate information and maintain the confidentiality of your login credentials. You are solely responsible for all activities occurring under your account.
+      </p>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">3. Subscriptions & Billing with Dodo Payments</h2>
+      <p>
+        We offer free introductory exercises and premium "Pro Pass" paid tiers (Monthly, Annual, and Lifetime). All purchases are billed through our merchant partner, <strong>Dodo Payments</strong>.
+      </p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Recurring Subscriptions:</strong> Monthly and Annual plans automatically renew at the conclusion of each billing period unless cancelled by you prior to the renewal date.</li>
+        <li><strong>One-Click Cancellation:</strong> You can cancel your subscription at any time directly through your Student Dashboard or by contacting <a href="mailto:billing@excelpractice.com" class="text-emerald-700 font-semibold underline">billing@excelpractice.com</a>.</li>
+        <li><strong>30-Day Guarantee:</strong> All paid memberships are backed by our 30-day money-back guarantee as outlined in our Refund Policy.</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">4. Intellectual Property & Limited License</h2>
+      <p>
+        All course content, formula evaluation software, spreadsheet exercises, lesson copy, graphics, and interactive widgets on ExcelPractice are the proprietary intellectual property of ExcelPractice Education Inc. We grant you a limited, non-exclusive, non-transferable revocable license to access our platform solely for your personal, non-commercial educational use. You may not scrape, redistribute, sell, or copy our exercises without express written consent.
+      </p>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">5. Certificates of Completion</h2>
+      <p>
+        ExcelPractice issues digital Certificates of Completion upon verified completion of curriculum modules. These certificates signify completion of our proprietary exercises and do not constitute an official degree, state license, or direct Microsoft Office Specialist (MOS) certification.
+      </p>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">6. Disclaimer of Warranties & Limitation of Liability</h2>
+      <p>
+        Our services are provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind. While our exercises are designed to help you prepare for workplace scenarios and employment tests, we cannot guarantee specific employment outcomes, job offers, or exam scores. Under no circumstances shall ExcelPractice be liable for indirect, incidental, or consequential damages resulting from your use of the platform.
+      </p>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">7. Governing Law</h2>
+      <p>
+        These Terms shall be governed by and construed in accordance with the laws of the State of California, United States, without regard to conflict of law principles.
+      </p>
+
+      <h2 class="text-lg font-bold text-slate-900 pt-4 border-t border-slate-100">8. Contact Information</h2>
+      <p>
+        For inquiries regarding these Terms of Service, please contact our legal counsel at:
+      </p>
+      <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-1 font-mono text-xs">
+        <div><strong>ExcelPractice Education Inc.</strong></div>
+        <div>Attn: Legal Affairs</div>
+        <div>Email: <a href="mailto:legal@excelpractice.com" class="text-emerald-700 font-bold">legal@excelpractice.com</a></div>
+        <div>100 Montgomery St, Suite 1400, San Francisco, CA 94104</div>
+      </div>
+
+    </div>
+
+  </div>
+</Layout>

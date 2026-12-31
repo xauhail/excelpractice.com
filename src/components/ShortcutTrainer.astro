@@ -1,0 +1,291 @@
+---
+import { Zap, Keyboard, CheckCircle2, ArrowLeft, ArrowRight } from '@lucide/astro';
+
+interface ShortcutItem {
+  id: string;
+  name: string;
+  category: 'Navigation' | 'Formulas' | 'Editing' | 'Formatting';
+  windowsKey: string;
+  macKey: string;
+  keyCombo: string[];
+  description: string;
+}
+
+const SHORTCUTS: ShortcutItem[] = [
+  {
+    id: 'autosum',
+    name: 'AutoSum Formula',
+    category: 'Formulas',
+    windowsKey: 'Alt + =',
+    macKey: 'Cmd + Shift + T',
+    keyCombo: ['Alt', '='],
+    description: 'Instantly inserts a SUM formula across selected rows or columns without typing.',
+  },
+  {
+    id: 'f4-toggle',
+    name: 'Toggle Absolute Reference',
+    category: 'Formulas',
+    windowsKey: 'F4',
+    macKey: 'Cmd + T',
+    keyCombo: ['F4'],
+    description: 'Cycles between absolute reference modes: $A$1, A$1, $A1, and A1.',
+  },
+  {
+    id: 'format-dialog',
+    name: 'Format Cells Dialog Box',
+    category: 'Formatting',
+    windowsKey: 'Ctrl + 1',
+    macKey: 'Cmd + 1',
+    keyCombo: ['Control', '1'],
+    description: 'Brings up full number, date, currency, and alignment formatting options.',
+  },
+  {
+    id: 'select-col',
+    name: 'Select Entire Column',
+    category: 'Navigation',
+    windowsKey: 'Ctrl + Space',
+    macKey: 'Ctrl + Space',
+    keyCombo: ['Control', ' '],
+    description: 'Highlights the entire current column without moving your hands to the mouse.',
+  },
+  {
+    id: 'select-row',
+    name: 'Select Entire Row',
+    category: 'Navigation',
+    windowsKey: 'Shift + Space',
+    macKey: 'Shift + Space',
+    keyCombo: ['Shift', ' '],
+    description: 'Highlights the entire current row instantly.',
+  },
+  {
+    id: 'flash-fill',
+    name: 'Flash Fill Pattern Detect',
+    category: 'Editing',
+    windowsKey: 'Ctrl + E',
+    macKey: 'Ctrl + E',
+    keyCombo: ['Control', 'e'],
+    description: 'Automatically detects patterns and fills adjacent cells with split or joined text.',
+  },
+];
+---
+
+<div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden" id="shortcut-trainer-root">
+  <!-- Top bar -->
+  <header class="p-6 bg-slate-900 text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <span class="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+        <Zap class="w-3.5 h-3.5 text-amber-400 inline" />
+        <span>Speed Drill</span>
+      </span>
+      <h2 class="text-xl font-bold mt-1 text-white">Excel Keyboard Shortcuts Mastery</h2>
+      <p class="text-xs text-slate-400 mt-0.5">Ditch the mouse. Practice corporate speed shortcuts directly on your keyboard.</p>
+    </div>
+
+    <!-- OS Toggle -->
+    <div class="flex items-center space-x-2 bg-slate-800 p-1 rounded-lg border border-slate-700 text-xs self-start md:self-auto">
+      <button id="os-win-btn" class="px-3 py-1.5 rounded-md font-semibold bg-emerald-600 text-white shadow transition cursor-pointer">
+        Windows / PC
+      </button>
+      <button id="os-mac-btn" class="px-3 py-1.5 rounded-md font-semibold text-slate-300 hover:text-white transition cursor-pointer">
+        Mac OS
+      </button>
+    </div>
+  </header>
+
+  <!-- Interactive Drill Area -->
+  <section aria-label="Interactive Keystroke Practice" class="p-6 md:p-8 bg-slate-50 border-b border-slate-200 text-center">
+    <div class="max-w-xl mx-auto">
+      <div class="text-xs font-semibold text-emerald-700 tracking-wider uppercase" id="drill-category">
+        Shortcuts Drill
+      </div>
+      <h3 class="text-2xl font-black text-slate-900 mt-1" id="drill-name">
+        {SHORTCUTS[0].name}
+      </h3>
+      <p class="text-xs text-slate-600 mt-1" id="drill-desc">
+        {SHORTCUTS[0].description}
+      </p>
+
+      <!-- Keys Visual Prompt -->
+      <div class="my-6 flex items-center justify-center space-x-3" id="drill-keys-display">
+        <kbd class="px-4 py-2.5 bg-white border-2 border-slate-300 border-b-4 rounded-xl text-slate-800 font-mono font-bold text-lg shadow-sm">
+          Alt
+        </kbd>
+        <span class="text-slate-400 font-bold text-lg">+</span>
+        <kbd class="px-4 py-2.5 bg-white border-2 border-slate-300 border-b-4 rounded-xl text-slate-800 font-mono font-bold text-lg shadow-sm">
+          =
+        </kbd>
+      </div>
+
+      <!-- Live Keypress feedback -->
+      <div class="h-10 flex items-center justify-center">
+        <span id="drill-feedback" class="text-sm font-semibold text-slate-500 flex items-center space-x-1.5">
+          <Keyboard class="w-4 h-4 text-slate-400" />
+          <span>Press the shortcut keys on your physical keyboard now</span>
+        </span>
+      </div>
+
+      <!-- Controls -->
+      <div class="mt-4 flex items-center justify-center space-x-4">
+        <button id="btn-prev-shortcut" class="px-4 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer flex items-center space-x-1">
+          <ArrowLeft class="w-3.5 h-3.5" />
+          <span>Previous</span>
+        </button>
+        <span class="text-xs font-mono text-slate-500" id="drill-counter">
+          1 of {SHORTCUTS.length}
+        </span>
+        <button id="btn-next-shortcut" class="px-4 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer flex items-center space-x-1">
+          <span>Next</span>
+          <ArrowRight class="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reference Table -->
+  <section aria-label="Shortcut Reference Table" class="p-6">
+    <h4 class="text-sm font-bold text-slate-800 mb-3">Quick Reference Cheat Sheet</h4>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs text-slate-600 border-collapse">
+        <thead>
+          <tr class="border-b border-slate-200 text-slate-400 font-semibold uppercase text-[10px]">
+            <th class="py-2 px-3">Action</th>
+            <th class="py-2 px-3">Category</th>
+            <th class="py-2 px-3">Windows</th>
+            <th class="py-2 px-3">Mac</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {SHORTCUTS.map((s) => (
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-2.5 px-3 font-semibold text-slate-800">{s.name}</td>
+              <td class="py-2.5 px-3">
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-medium">
+                  {s.category}
+                </span>
+              </td>
+              <td class="py-2.5 px-3 font-mono font-bold text-emerald-800">{s.windowsKey}</td>
+              <td class="py-2.5 px-3 font-mono font-bold text-slate-700">{s.macKey}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<script define:vars={{ SHORTCUTS }}>
+  let currentIndex = 0;
+  let currentOS = 'win';
+
+  const nameEl = document.getElementById('drill-name');
+  const descEl = document.getElementById('drill-desc');
+  const catEl = document.getElementById('drill-category');
+  const keysEl = document.getElementById('drill-keys-display');
+  const counterEl = document.getElementById('drill-counter');
+  const feedbackEl = document.getElementById('drill-feedback');
+  const winBtn = document.getElementById('os-win-btn');
+  const macBtn = document.getElementById('os-mac-btn');
+
+  function renderShortcut() {
+    const s = SHORTCUTS[currentIndex];
+    if (nameEl) nameEl.textContent = s.name;
+    if (descEl) descEl.textContent = s.description;
+    if (catEl) catEl.textContent = s.category + ' Speed Drill';
+    if (counterEl) counterEl.textContent = `${currentIndex + 1} of ${SHORTCUTS.length}`;
+    if (feedbackEl) {
+      feedbackEl.textContent = 'Press the shortcut keys on your physical keyboard now...';
+      feedbackEl.className = 'text-sm font-semibold text-slate-500';
+    }
+
+    const keyString = currentOS === 'win' ? s.windowsKey : s.macKey;
+    const parts = keyString.split(' + ');
+
+    if (keysEl) {
+      keysEl.innerHTML = '';
+      parts.forEach((p, idx) => {
+        const kbd = document.createElement('kbd');
+        kbd.className = 'px-4 py-2.5 bg-white border-2 border-slate-300 border-b-4 rounded-xl text-slate-800 font-mono font-bold text-lg shadow-sm transition-all';
+        kbd.id = `keycap-${idx}`;
+        kbd.textContent = p;
+        keysEl.appendChild(kbd);
+
+        if (idx < parts.length - 1) {
+          const plus = document.createElement('span');
+          plus.className = 'text-slate-400 font-bold text-lg';
+          plus.textContent = '+';
+          keysEl.appendChild(plus);
+        }
+      });
+    }
+  }
+
+  winBtn?.addEventListener('click', () => {
+    currentOS = 'win';
+    winBtn.className = 'px-3 py-1.5 rounded-md font-semibold bg-emerald-600 text-white shadow transition cursor-pointer';
+    macBtn.className = 'px-3 py-1.5 rounded-md font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+    renderShortcut();
+  });
+
+  macBtn?.addEventListener('click', () => {
+    currentOS = 'mac';
+    macBtn.className = 'px-3 py-1.5 rounded-md font-semibold bg-emerald-600 text-white shadow transition cursor-pointer';
+    winBtn.className = 'px-3 py-1.5 rounded-md font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+    renderShortcut();
+  });
+
+  document.getElementById('btn-prev-shortcut')?.addEventListener('click', () => {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderShortcut();
+    }
+  });
+
+  document.getElementById('btn-next-shortcut')?.addEventListener('click', () => {
+    if (currentIndex < SHORTCUTS.length - 1) {
+      currentIndex++;
+      renderShortcut();
+    }
+  });
+
+  // Global keydown handler for speed training
+  window.addEventListener('keydown', (e) => {
+    const s = SHORTCUTS[currentIndex];
+    
+    // Check if key combo matches
+    let matched = false;
+    if (s.id === 'autosum' && e.altKey && (e.key === '=' || e.code === 'Equal')) {
+      matched = true;
+      e.preventDefault();
+    } else if (s.id === 'f4-toggle' && e.key === 'F4') {
+      matched = true;
+      e.preventDefault();
+    } else if (s.id === 'format-dialog' && (e.ctrlKey || e.metaKey) && (e.key === '1' || e.code === 'Digit1')) {
+      matched = true;
+      e.preventDefault();
+    } else if (s.id === 'select-col' && (e.ctrlKey || e.metaKey) && e.code === 'Space') {
+      matched = true;
+      e.preventDefault();
+    } else if (s.id === 'select-row' && e.shiftKey && e.code === 'Space') {
+      matched = true;
+      e.preventDefault();
+    } else if (s.id === 'flash-fill' && (e.ctrlKey || e.metaKey) && (e.key === 'e' || e.key === 'E')) {
+      matched = true;
+      e.preventDefault();
+    }
+
+    if (matched) {
+      if (feedbackEl) {
+        feedbackEl.textContent = 'Excellent! Shortcut executed successfully.';
+        feedbackEl.className = 'text-sm font-bold text-emerald-700 animate-bounce';
+      }
+      setTimeout(() => {
+        if (currentIndex < SHORTCUTS.length - 1) {
+          currentIndex++;
+          renderShortcut();
+        }
+      }, 900);
+    }
+  });
+
+  renderShortcut();
+</script>

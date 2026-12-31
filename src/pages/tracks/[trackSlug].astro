@@ -1,0 +1,109 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { TRACKS } from '../../data/exercises';
+import { ArrowRight, Lock, Clock, Sparkles } from '@lucide/astro';
+
+export function getStaticPaths() {
+  return TRACKS.map((track) => ({
+    params: { trackSlug: track.slug },
+    props: { track },
+  }));
+}
+
+const { track } = Astro.props;
+---
+
+<Layout
+  title={`${track.title}: Excel Exercises Track`}
+  description={track.shortDescription}
+  keywords={`excel ${track.slug}, learn ${track.title}, excel spreadsheet practice`}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs text-slate-500 mb-6 font-medium">
+      <a href="/" class="hover:text-slate-900 transition">Home</a>
+      <span class="text-slate-300">/</span>
+      <a href="/tracks" class="hover:text-slate-900 transition">Tracks</a>
+      <span class="text-slate-300">/</span>
+      <span class="text-slate-800 font-semibold">{track.title}</span>
+    </nav>
+
+    <!-- Track Header Hero -->
+    <section class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-8 md:p-10 shadow-xl border border-slate-700">
+      <div class="max-w-3xl">
+        <div class="flex items-center space-x-3 mb-3">
+          <span class={`text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider ${
+            track.level === 'Beginner' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' :
+            track.level === 'Intermediate' ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30' : 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
+          }`}>
+            {track.level} Level
+          </span>
+          <span class="text-xs text-slate-400 font-medium">
+            {track.exercises.length} Interactive Lessons
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+          {track.title}
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+          {track.shortDescription}
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a href={`/exercises/${track.slug}/${track.exercises[0].slug}`} class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl text-xs shadow-md transition flex items-center space-x-1.5">
+            <span>Start Lesson 1: {track.exercises[0].title}</span>
+            <ArrowRight class="w-3.5 h-3.5" />
+          </a>
+          <a href="/pricing" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl text-xs border border-slate-700 transition">
+            Get Pro Access
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Track Syllabus List -->
+    <section class="mt-12">
+      <h2 class="text-2xl font-black text-slate-900 mb-6">Track Syllabus and Exercises</h2>
+
+      <div class="space-y-4">
+        {track.exercises.map((ex, i) => (
+          <article class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-emerald-300 hover:shadow-sm transition">
+            <div class="flex items-start space-x-4">
+              <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                {i + 1}
+              </div>
+              <div>
+                <div class="flex items-center space-x-2">
+                  <h3 class="text-base font-bold text-slate-900">{ex.title}</h3>
+                  {ex.isFree ? (
+                    <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-full text-[10px] font-bold">Free</span>
+                  ) : (
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded-full text-[10px] font-bold flex items-center space-x-1">
+                      <Lock class="w-2.5 h-2.5" />
+                      <span>Pro</span>
+                    </span>
+                  )}
+                </div>
+                <p class="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">{ex.description}</p>
+                <div class="mt-2 text-[11px] text-slate-500 font-medium flex items-center space-x-2">
+                  <span class="flex items-center space-x-1">
+                    <Clock class="w-3 h-3" />
+                    <span>Estimated time: {ex.estimatedMinutes} minutes</span>
+                  </span>
+                  <span>•</span>
+                  <span>Target Cell: <code class="font-mono bg-slate-100 px-1 py-0.5 rounded text-emerald-800 font-bold">{ex.targetCell}</code></span>
+                </div>
+              </div>
+            </div>
+
+            <a href={`/exercises/${track.slug}/${ex.slug}`} class="px-4 py-2 bg-slate-900 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition self-start md:self-auto shrink-0 text-center flex items-center space-x-1.5">
+              <span>Practice in Simulator</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</Layout>

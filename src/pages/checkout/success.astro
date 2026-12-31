@@ -1,0 +1,77 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { CheckCircle2, ArrowRight, Award, ShieldCheck, Sparkles } from '@lucide/astro';
+---
+
+<Layout
+  title="Payment Successful: Welcome to ExcelPractice Pro"
+  description="Your Dodo Payments checkout has succeeded. Your Pro account is now active with unlimited access to all 80+ exercises and certificate generation."
+>
+  <div class="max-w-2xl mx-auto px-4 py-20 text-center" id="checkout-success-root">
+    <!-- Success Badge -->
+    <div class="w-20 h-20 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto mb-6 text-3xl shadow-lg ring-8 ring-emerald-50">
+      <CheckCircle2 class="w-12 h-12 text-emerald-700" />
+    </div>
+
+    <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
+      <Sparkles class="w-3.5 h-3.5" />
+      <span>Payment Confirmed via Dodo Payments</span>
+    </span>
+
+    <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+      Welcome to ExcelPractice Pro
+    </h1>
+
+    <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+      Your payment was processed successfully. All 80+ spreadsheet exercises, corporate interview assessments, and your LinkedIn Certificate have been unlocked on this device.
+    </p>
+
+    <!-- Unlocked Features Summary -->
+    <section class="mt-8 p-6 bg-white rounded-2xl border border-slate-200 text-left shadow-sm space-y-3 text-xs text-slate-700">
+      <h3 class="font-bold text-slate-900 text-sm">Your Active Pro Entitlements:</h3>
+      <div class="flex items-center space-x-2 text-emerald-800 font-semibold">
+        <CheckCircle2 class="w-4 h-4 text-emerald-700" />
+        <span>10 Complete Tracks and 80+ Interactive Exercises Unlocked</span>
+      </div>
+      <div class="flex items-center space-x-2 text-emerald-800 font-semibold">
+        <CheckCircle2 class="w-4 h-4 text-emerald-700" />
+        <span>Investment Banking and Big 4 Interview Assessments Unlocked</span>
+      </div>
+      <div class="flex items-center space-x-2 text-emerald-800 font-semibold">
+        <CheckCircle2 class="w-4 h-4 text-emerald-700" />
+        <span>Verifiable Certificate of Completion with LinkedIn Integration</span>
+      </div>
+      <div class="flex items-center space-x-2 text-emerald-800 font-semibold">
+        <ShieldCheck class="w-4 h-4 text-emerald-700" />
+        <span>30 Day Money Back Guarantee and Priority Formula Help</span>
+      </div>
+    </section>
+
+    <!-- Next Actions -->
+    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <a href="/tracks" class="w-full sm:w-auto px-7 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs shadow-md transition flex items-center justify-center space-x-2">
+        <span>Start Practicing Pro Exercises</span>
+        <ArrowRight class="w-4 h-4" />
+      </a>
+      <a href="/certificate" class="w-full sm:w-auto px-7 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs transition flex items-center justify-center space-x-2">
+        <Award class="w-4 h-4 text-amber-400" />
+        <span>View Your Certificate</span>
+      </a>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import confetti from 'canvas-confetti';
+  import { setUserPro } from '../../lib/dodoPayments';
+
+  // Mark user as Pro locally
+  setUserPro(true);
+
+  // Trigger celebration confetti
+  confetti({
+    particleCount: 120,
+    spread: 80,
+    origin: { y: 0.5 },
+  });
+</script>

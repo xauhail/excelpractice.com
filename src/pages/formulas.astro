@@ -1,0 +1,121 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { FileSpreadsheet, ArrowRight, Search, BookOpen } from '@lucide/astro';
+
+const FORMULAS_CATALOG = [
+  {
+    name: 'XLOOKUP',
+    category: 'Lookup & Reference',
+    syntax: '=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])',
+    description: 'The modern successor to VLOOKUP. Searches a range or array and returns the corresponding item from a second range or array. Works in any direction: left, right, up, or down.',
+    example: '=XLOOKUP(D2, A2:A100, B2:B100, "Not Found")',
+    exerciseLink: '/exercises/lookups-mastery/modern-xlookup-product-pricing',
+  },
+  {
+    name: 'VLOOKUP',
+    category: 'Lookup & Reference',
+    syntax: '=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])',
+    description: 'Searches for a value in the first column of a table and returns a value in the same row from a specified column. The fourth argument should almost always be FALSE or 0 for exact matches.',
+    example: '=VLOOKUP(104, A2:C20, 3, FALSE)',
+    exerciseLink: '/exercises/lookups-mastery/vlookup-employee-department',
+  },
+  {
+    name: 'INDEX & MATCH',
+    category: 'Lookup & Reference',
+    syntax: '=INDEX(return_array, MATCH(lookup_value, lookup_array, 0))',
+    description: 'The flexible 2 piece lookup combination preferred by financial modelers because column insertions do not break formulas.',
+    example: '=INDEX(B2:B50, MATCH("Marketing", A2:A50, 0))',
+    exerciseLink: '/exercises/lookups-mastery/index-match-two-way-lookup',
+  },
+  {
+    name: 'SUMIFS',
+    category: 'Math & Aggregation',
+    syntax: '=SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2, criteria2], ...)',
+    description: 'Adds all numbers in a designated sum range that meet one or more conditions across multiple criteria columns.',
+    example: '=SUMIFS(C2:C100, A2:A100, "North", B2:B100, ">5000")',
+    exerciseLink: '/exercises/conditional-aggregates/sumif-regional-revenue',
+  },
+  {
+    name: 'COUNTIFS',
+    category: 'Statistical',
+    syntax: '=COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2], ...)',
+    description: 'Counts the number of rows that meet multiple criteria simultaneously.',
+    example: '=COUNTIFS(B2:B100, "Shipped", C2:C100, ">100")',
+    exerciseLink: '/exercises/conditional-aggregates/countif-completed-orders',
+  },
+  {
+    name: 'IF & IFERROR',
+    category: 'Logical',
+    syntax: '=IF(logical_test, value_if_true, [value_if_false])',
+    description: 'Evaluates whether a test condition is true or false and branches execution accordingly. Combine with IFERROR to catch unexpected runtime calculation issues.',
+    example: '=IFERROR(A2/B2, 0)',
+    exerciseLink: '/exercises/logic-conditions/sales-target-bonus-if',
+  },
+  {
+    name: 'PMT (Loan Repayment)',
+    category: 'Financial',
+    syntax: '=PMT(rate, nper, pv, [fv], [type])',
+    description: 'Calculates the payment for a loan based on constant periodic payments and a constant interest rate.',
+    example: '=PMT(0.06/12, 60, 100000)',
+    exerciseLink: '/exercises/financial-modeling/loan-monthly-payment-pmt',
+  },
+];
+---
+
+<Layout
+  title="Excel Formulas Guide and Function Dictionary"
+  description="Comprehensive guide and reference for the top Excel formulas: VLOOKUP, XLOOKUP, INDEX MATCH, SUMIFS, IF statements, and PMT with examples and practice problems."
+  keywords="excel formulas guide, excel formula cheat sheet, vlookup syntax, xlookup example, index match guide, sumifs tutorial"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs text-slate-500 mb-8 font-medium">
+      <a href="/" class="hover:text-slate-900 transition">Home</a>
+      <span class="text-slate-300">/</span>
+      <span class="text-slate-800 font-semibold">Formulas Guide</span>
+    </nav>
+    <!-- Header -->
+    <div class="max-w-3xl mb-10">
+      <span class="inline-flex items-center space-x-1.5 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">
+        <BookOpen class="w-3.5 h-3.5" />
+        <span>Formula Reference</span>
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1">
+        Excel Formula and Function Dictionary
+      </h1>
+      <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+        The complete reference guide for the most important Microsoft Excel functions used across finance, marketing, and corporate operations. Each formula includes syntax breakdowns and direct links to live practice exercises.
+      </p>
+    </div>
+
+    <!-- Formula Cards -->
+    <div class="space-y-6">
+      {FORMULAS_CATALOG.map((f) => (
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-emerald-300 transition">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
+            <div class="flex items-center space-x-3">
+              <h2 class="text-xl font-black text-slate-900 font-mono">{f.name}</h2>
+              <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold uppercase tracking-wider">
+                {f.category}
+              </span>
+            </div>
+            <a href={f.exerciseLink} class="px-3.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg text-xs font-bold transition self-start md:self-auto flex items-center space-x-1.5">
+              <span>Practice in Simulator</span>
+              <ArrowRight class="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <p class="text-xs text-slate-700 leading-relaxed mb-4">{f.description}</p>
+
+          <!-- Code Box -->
+          <div class="bg-slate-900 text-slate-200 p-3.5 rounded-xl font-mono text-xs overflow-x-auto">
+            <div class="text-[10px] text-slate-400 font-sans uppercase font-bold mb-1">Standard Syntax:</div>
+            <div class="text-emerald-400 font-bold">{f.syntax}</div>
+            <div class="mt-2 text-[10px] text-slate-400 font-sans uppercase font-bold">Practical Example:</div>
+            <div class="text-amber-300 font-bold">{f.example}</div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</Layout>

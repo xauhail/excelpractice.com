@@ -1,0 +1,156 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Award, Clock, ArrowRight, Download, CheckCircle2 } from '@lucide/astro';
+---
+
+<Layout
+  title="Corporate Excel Interview Prep and Timed Assessment Tests"
+  description="Prepare for realistic Excel employment tests used by Wall Street investment banks, Big 4 accounting firms, tech startups, and management consulting firms."
+  keywords="excel interview test, excel assessment for job, excel financial analyst test, excel test prep, corporate excel exam"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="Breadcrumb" class="flex items-center space-x-2 text-xs text-slate-500 mb-8 font-medium">
+      <a href="/" class="hover:text-slate-900 transition">Home</a>
+      <span class="text-slate-300">/</span>
+      <span class="text-slate-800 font-semibold">Interview Prep</span>
+    </nav>
+    <!-- Header -->
+    <div class="max-w-3xl mb-12">
+      <span class="inline-flex items-center space-x-1.5 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">
+        <Award class="w-3.5 h-3.5" />
+        <span>Career Acceleration</span>
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-black text-slate-900 mt-1">
+        Excel Interview Prep and Assessment Tests
+      </h1>
+      <p class="text-slate-600 text-sm mt-3 leading-relaxed">
+        Over 70% of finance, operations, and analytics job candidates fail the 30 minute spreadsheet assessment. Train on real historical tests from top financial institutions, accounting firms, and management consultants.
+      </p>
+    </div>
+
+    <!-- Career Tracks Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+      <!-- Test 1 -->
+      <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 uppercase tracking-wider">
+              Finance & Banking
+            </span>
+            <span class="text-xs text-slate-400 font-semibold flex items-center space-x-1">
+              <Clock class="w-3 h-3" />
+              <span>30 Mins</span>
+            </span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900">Financial Analyst P&L Assessment</h2>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            Construct a 3 statement model bridge, calculate EBITDA margins, and perform sensitivity analysis using Data Tables.
+          </p>
+          <div class="mt-4 space-y-1.5 text-xs text-slate-600">
+            <div class="flex items-center space-x-1.5">
+              <CheckCircle2 class="w-3.5 h-3.5 text-emerald-700" />
+              <span>Topics: INDEX MATCH, NPV, IRR, CAGR</span>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <CheckCircle2 class="w-3.5 h-3.5 text-emerald-700" />
+              <span>Format: Live In Browser Simulator</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100">
+          <a href="/exercises/interview-prep/financial-analyst-ebitda-assessment" class="w-full block text-center py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition shadow-sm">
+            Launch Timed Test
+          </a>
+        </div>
+      </article>
+
+      <!-- Test 2 -->
+      <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 uppercase tracking-wider">
+              Data & BI
+            </span>
+            <span class="text-xs text-slate-400 font-semibold flex items-center space-x-1">
+              <Clock class="w-3 h-3" />
+              <span>25 Mins</span>
+            </span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900">E-Commerce Data Cleaning & Audit</h2>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            Clean 500 rows of malformed order data, parse customer addresses, and generate automated category summaries.
+          </p>
+          <div class="mt-4 space-y-1.5 text-xs text-slate-600">
+            <div class="flex items-center space-x-1.5">
+              <CheckCircle2 class="w-3.5 h-3.5 text-blue-700" />
+              <span>Topics: TEXTSPLIT, TRIM, SUMIFS, XLOOKUP</span>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <CheckCircle2 class="w-3.5 h-3.5 text-blue-700" />
+              <span>Format: Real time validation</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100">
+          <a href="/exercises/lookups-mastery/modern-xlookup-product-pricing" class="w-full block text-center py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition">
+            Start Data Test
+          </a>
+        </div>
+      </article>
+
+      <!-- Test 3 -->
+      <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800 uppercase tracking-wider">
+              Management & Ops
+            </span>
+            <span class="text-xs text-slate-400 font-semibold flex items-center space-x-1">
+              <Clock class="w-3 h-3" />
+              <span>20 Mins</span>
+            </span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900">Operations and Inventory Model</h2>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            Forecast safety stock, model reorder triggers with nested IF and OR logic, and calculate lead times.
+          </p>
+          <div class="mt-4 space-y-1.5 text-xs text-slate-600">
+            <div class="flex items-center space-x-1.5">
+              <CheckCircle2 class="w-3.5 h-3.5 text-purple-700" />
+              <span>Topics: Nested IF, AND, VLOOKUP, ROUND</span>
+            </div>
+            <div class="flex items-center space-x-1.5">
+              <CheckCircle2 class="w-3.5 h-3.5 text-purple-700" />
+              <span>Format: Automated scoring</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100">
+          <a href="/exercises/logic-conditions/sales-target-bonus-if" class="w-full block text-center py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition">
+            Start Operations Test
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Free Downloadable Assessment Guide -->
+    <section class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white rounded-3xl p-8 md:p-10 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <span class="px-2.5 py-0.5 rounded bg-emerald-700 text-emerald-200 text-[10px] font-bold uppercase tracking-wider">
+          Included with Pro Membership
+        </span>
+        <h2 class="text-2xl font-black text-white mt-2">
+          Download All Corporate XLSX Model Tests and Solutions
+        </h2>
+        <p class="text-xs sm:text-sm text-emerald-100 mt-2 leading-relaxed">
+          Unlock over 15 downloadable real-world Excel models with completed formula keys, video walkthroughs, and grading rubrics.
+        </p>
+      </div>
+      <a href="/pricing" class="px-6 py-3 bg-white text-emerald-950 hover:bg-emerald-50 font-bold rounded-xl text-xs shadow-md transition shrink-0 self-start md:self-auto text-center flex items-center space-x-2">
+        <span>Get All Interview Tests via Pro</span>
+        <ArrowRight class="w-4 h-4 text-emerald-900" />
+      </a>
+    </section>
+  </div>
+</Layout>

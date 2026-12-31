@@ -1,0 +1,233 @@
+---
+import { LEADERBOARD } from '../data/leaderboard';
+import { 
+  Trophy, 
+  Flame, 
+  CheckCircle2, 
+  Sparkles, 
+  Medal, 
+  ArrowRight, 
+  Star,
+  Target
+} from '@lucide/astro';
+---
+
+<div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden" id="leaderboard-root" data-leaderboard={JSON.stringify(LEADERBOARD)}>
+  
+  <!-- Header & Time Filter Tabs -->
+  <header class="p-6 bg-slate-900 text-white flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center space-x-2">
+        <span class="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+          <Trophy class="w-3.5 h-3.5 text-amber-400" />
+          <span>Global Leaderboard</span>
+        </span>
+        <span class="text-xs text-slate-400 font-mono">Live Rankings</span>
+      </div>
+      <h2 class="text-2xl font-black text-white mt-1.5">Top Spreadsheet Performers</h2>
+      <p class="text-xs text-slate-400 mt-0.5">Solve exercises daily, maintain accuracy, and climb corporate leaderboards.</p>
+    </div>
+
+    <!-- Time Period Filter Tabs -->
+    <div class="flex items-center space-x-1 bg-slate-800 p-1.5 rounded-xl border border-slate-700 text-xs self-start md:self-auto" id="period-tabs">
+      <button data-period="today" class="period-btn px-3 py-1.5 rounded-lg font-bold bg-emerald-600 text-white shadow transition cursor-pointer">
+        Today
+      </button>
+      <button data-period="weekly" class="period-btn px-3 py-1.5 rounded-lg font-bold text-slate-400 hover:text-white transition cursor-pointer">
+        This Week
+      </button>
+      <button data-period="monthly" class="period-btn px-3 py-1.5 rounded-lg font-bold text-slate-400 hover:text-white transition cursor-pointer">
+        This Month
+      </button>
+      <button data-period="allTime" class="period-btn px-3 py-1.5 rounded-lg font-bold text-slate-400 hover:text-white transition cursor-pointer">
+        All Time
+      </button>
+    </div>
+  </header>
+
+  <!-- Top 3 Podium Visual -->
+  <section aria-label="Top 3 Podium" class="p-6 sm:p-8 bg-gradient-to-b from-slate-50 to-white border-b border-slate-200">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto items-end pt-4" id="podium-container">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </section>
+
+  <!-- Leaderboard Table -->
+  <section aria-label="Ranking List" class="overflow-x-auto">
+    <table class="w-full text-left text-xs border-collapse">
+      <thead class="bg-slate-100 text-slate-500 font-bold uppercase text-[10px] border-b border-slate-200">
+        <tr>
+          <th class="py-3 px-4 text-center w-14">Rank</th>
+          <th class="py-3 px-4">Learner & Role</th>
+          <th class="py-3 px-4">Location</th>
+          <th class="py-3 px-4 text-center">Formulas Solved</th>
+          <th class="py-3 px-4 text-center">XP Points</th>
+          <th class="py-3 px-4 text-center">Accuracy</th>
+          <th class="py-3 px-4 text-center">Streak</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100 font-sans" id="leaderboard-tbody">
+        <!-- Rows populated dynamically -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- User's Live Local Progress Row -->
+  <footer class="p-4 bg-emerald-50/70 border-t border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+    <div class="flex items-center space-x-3">
+      <div class="w-8 h-8 rounded-full bg-emerald-700 text-white font-bold flex items-center justify-center text-xs shadow-sm">
+        YOU
+      </div>
+      <div>
+        <div class="font-bold text-slate-900 flex items-center space-x-1.5">
+          <span id="user-display-name">Your Account</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 text-[10px] font-bold">Active Learner</span>
+        </div>
+        <div class="text-[11px] text-slate-500">
+          Exercises Solved: <strong id="user-solved-count" class="text-emerald-800">0</strong> • Total XP: <strong id="user-xp" class="text-emerald-800">0 XP</strong>
+        </div>
+      </div>
+    </div>
+
+    <a href="/practice" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-bold text-xs transition shadow-sm flex items-center space-x-1.5">
+      <span>Solve Exercises & Rank Up</span>
+      <ArrowRight class="w-3.5 h-3.5" />
+    </a>
+  </footer>
+
+</div>
+
+<!-- Client script for tab switching and podium rendering -->
+<script>
+  import type { LeaderboardData, LeaderboardUser } from '../data/leaderboard';
+  import { getCurrentUser } from '../lib/auth';
+
+  const root = document.getElementById('leaderboard-root');
+  if (root) {
+    const data: LeaderboardData = JSON.parse(root.dataset.leaderboard || '{}');
+    let currentPeriod: keyof LeaderboardData = 'today';
+
+    const tbody = document.getElementById('leaderboard-tbody');
+    const podium = document.getElementById('podium-container');
+    const tabButtons = document.querySelectorAll('.period-btn');
+
+    // Local user progress & Auth synchronization
+    const authUser = getCurrentUser();
+    const completedExercises: string[] = authUser?.completedExercises || JSON.parse(localStorage.getItem('excelpractice_completed_exercises') || '[]');
+    const studentName = authUser?.name || localStorage.getItem('excelpractice_student_name') || 'Your Account';
+    const studentXp = authUser?.xp !== undefined ? authUser.xp : completedExercises.length * 25;
+
+    const userSolvedEl = document.getElementById('user-solved-count');
+    const userXpEl = document.getElementById('user-xp');
+    const userNameEl = document.getElementById('user-display-name');
+
+    if (userSolvedEl) userSolvedEl.textContent = String(completedExercises.length);
+    if (userXpEl) userXpEl.textContent = `${studentXp} XP`;
+    if (userNameEl) userNameEl.textContent = studentName;
+
+    function renderPeriod(period: keyof LeaderboardData) {
+      currentPeriod = period;
+      const list = data[period] || [];
+
+      // Update Tab Styles
+      tabButtons.forEach(btn => {
+        const p = btn.getAttribute('data-period');
+        if (p === period) {
+          btn.className = 'period-btn px-3 py-1.5 rounded-lg font-bold bg-emerald-600 text-white shadow transition cursor-pointer';
+        } else {
+          btn.className = 'period-btn px-3 py-1.5 rounded-lg font-bold text-slate-400 hover:text-white transition cursor-pointer';
+        }
+      });
+
+      // Render Podium (Top 3)
+      if (podium && list.length >= 3) {
+        podium.innerHTML = '';
+
+        const order = [list[1], list[0], list[2]]; // 2nd, 1st, 3rd visual podium
+        order.forEach((user) => {
+          const isFirst = user.rank === 1;
+          const isSecond = user.rank === 2;
+
+          const col = document.createElement('div');
+          col.className = `flex flex-col items-center text-center p-4 rounded-2xl border transition-all ${
+            isFirst 
+              ? 'bg-amber-50/80 border-amber-300 shadow-md sm:-translate-y-2 order-1 sm:order-2' 
+              : isSecond 
+              ? 'bg-slate-50 border-slate-300 shadow-sm order-2 sm:order-1' 
+              : 'bg-orange-50/60 border-orange-200 shadow-sm order-3 sm:order-3'
+          }`;
+
+          col.innerHTML = `
+            <div class="relative mb-2">
+              <div class="w-14 h-14 rounded-full ${user.avatarColor} text-white font-black text-base flex items-center justify-center shadow-md">
+                ${user.initials}
+              </div>
+              <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center text-xs font-black shadow-md ${
+                isFirst ? 'bg-amber-400 text-slate-950 ring-2 ring-white' :
+                isSecond ? 'bg-slate-300 text-slate-900 ring-2 ring-white' : 'bg-amber-700 text-white ring-2 ring-white'
+              }">
+                #${user.rank}
+              </span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm mt-1">${user.name}</h3>
+            <div class="text-[11px] text-slate-500 font-medium">${user.role}</div>
+            <div class="mt-2 text-xs font-mono font-bold text-emerald-800 bg-white px-2.5 py-1 rounded-full border border-slate-200 shadow-inner">
+              ${user.xp} XP • ${user.solvedCount} Solved
+            </div>
+          `;
+          podium.appendChild(col);
+        });
+      }
+
+      // Render Table
+      if (tbody) {
+        tbody.innerHTML = '';
+        list.forEach((user) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50/80 transition-colors';
+
+          tr.innerHTML = `
+            <td class="py-3 px-4 text-center font-bold font-mono">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs ${
+                user.rank === 1 ? 'bg-amber-100 text-amber-900 ring-1 ring-amber-300 font-black' :
+                user.rank === 2 ? 'bg-slate-200 text-slate-800 font-bold' :
+                user.rank === 3 ? 'bg-amber-100 text-amber-800 font-bold' : 'text-slate-600'
+              }">
+                ${user.rank}
+              </span>
+            </td>
+            <td class="py-3 px-4">
+              <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-full ${user.avatarColor} text-white font-bold text-xs flex items-center justify-center shrink-0">
+                  ${user.initials}
+                </div>
+                <div>
+                  <div class="font-bold text-slate-900 flex items-center space-x-1.5">
+                    <span>${user.name}</span>
+                    ${user.badge ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-100 text-amber-800">${user.badge}</span>` : ''}
+                  </div>
+                  <div class="text-[11px] text-slate-500">${user.role}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-slate-600 text-xs font-medium">${user.location}</td>
+            <td class="py-3 px-4 text-center font-mono font-bold text-slate-800">${user.solvedCount}</td>
+            <td class="py-3 px-4 text-center font-mono font-bold text-emerald-800">${user.xp} XP</td>
+            <td class="py-3 px-4 text-center font-mono font-semibold text-slate-700">${user.accuracy}%</td>
+            <td class="py-3 px-4 text-center font-mono font-bold text-amber-600">🔥 ${user.streakDays}d</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const period = (e.currentTarget as HTMLButtonElement).dataset.period as keyof LeaderboardData;
+        if (period) renderPeriod(period);
+      });
+    });
+
+    renderPeriod('today');
+  }
+</script>
